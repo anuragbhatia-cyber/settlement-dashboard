@@ -1,0 +1,182 @@
+{
+  "_meta": {
+    "models": {
+      "vehicle": "The vehicle the policy covers.",
+      "planName": "The user's assistance plan, named on plan credits.",
+      "planCredits": "The plan's limited benefits and how many are used this policy year. Matches EntitlementUsage on Home.",
+      "transactions": "Every credit and debit on the account, newest first. Money: challan payments (debits), refunds and cashback (credits). Plan credits: benefits added when the plan starts (credits) and each one used (debits). Each is Successful, Pending or Failed."
+    },
+    "relationships": [
+      "A challan payment covers one or more Challans and creates one Ticket",
+      "A payment that waives the convenience fee also records a fee-free challan used",
+      "A failed payment points to its refund, and the refund points back",
+      "An on-site lawyer visit uses one on-site credit and points to its Ticket"
+    ]
+  },
+  "vehicle": {
+    "registrationNo": "DL01AB1234",
+    "makeModel": "Maruti Suzuki Swift VXi"
+  },
+  "planName": "Roadcare Max",
+  "planCredits": [
+    { "kind": "freeChallan", "label": "Convenience fee waiver challans", "used": 1, "limit": 6, "period": "2026-27" },
+    { "kind": "onsite", "label": "On-site lawyer visits", "used": 1, "limit": 2, "period": "2026-27" }
+  ],
+  "transactions": [
+    {
+      "id": "txn-012",
+      "txnId": "TXN-80466",
+      "direction": "credit",
+      "kind": "refund",
+      "status": "pending",
+      "title": "Refund for failed payment",
+      "detail": "Challan DL60917221118155520",
+      "createdAt": "2026-12-09T14:36:00+05:30",
+      "amount": 1000,
+      "method": "UPI · rohan@okhdfc",
+      "relatedId": "txn-011",
+      "note": "Your bank will return the money by 16 Dec 2026."
+    },
+    {
+      "id": "txn-011",
+      "txnId": "TXN-80421",
+      "direction": "debit",
+      "kind": "challanPayment",
+      "status": "failed",
+      "title": "Challan payment",
+      "detail": "Not wearing a seat belt",
+      "createdAt": "2026-12-09T14:02:00+05:30",
+      "amount": 1000,
+      "method": "UPI · rohan@okhdfc",
+      "breakdown": [
+        { "label": "Challan fine", "amount": 1000 },
+        { "label": "Convenience fee", "amount": 200 },
+        { "label": "Fee waived under your plan", "amount": -200 }
+      ],
+      "challanNos": ["DL60917221118155520"],
+      "relatedId": "txn-012",
+      "note": "The traffic police portal did not confirm the payment, so the challan is still pending. No plan credit was used, and a refund has started."
+    },
+    {
+      "id": "txn-010",
+      "txnId": "TXN-79988",
+      "direction": "debit",
+      "kind": "benefitUsed",
+      "status": "success",
+      "title": "On-site lawyer visit",
+      "detail": "Accident at Lajpat Nagar",
+      "createdAt": "2026-11-19T20:20:00+05:30",
+      "benefit": { "kind": "onsite", "count": 1, "worth": 2500 },
+      "method": "Roadcare Max plan",
+      "ticketId": "LT-1031"
+    },
+    {
+      "id": "txn-009",
+      "txnId": "TXN-79310",
+      "direction": "credit",
+      "kind": "cashback",
+      "status": "success",
+      "title": "LOTS247 member cashback",
+      "detail": "On challan payment TXN-79264",
+      "createdAt": "2026-10-30T09:15:00+05:30",
+      "amount": 250,
+      "method": "Card · HDFC ···· 4417",
+      "relatedId": "txn-007"
+    },
+    {
+      "id": "txn-008",
+      "txnId": "TXN-79265",
+      "direction": "debit",
+      "kind": "benefitUsed",
+      "status": "success",
+      "title": "Fee-free challan used",
+      "detail": "Convenience fee waived on TXN-79264",
+      "createdAt": "2026-10-28T18:05:00+05:30",
+      "benefit": { "kind": "freeChallan", "count": 1, "worth": 200 },
+      "method": "Roadcare Max plan",
+      "ticketId": "LT-1016",
+      "relatedId": "txn-007"
+    },
+    {
+      "id": "txn-007",
+      "txnId": "TXN-79264",
+      "direction": "debit",
+      "kind": "challanPayment",
+      "status": "success",
+      "title": "Challan payment",
+      "detail": "Parking on a footpath",
+      "createdAt": "2026-10-28T18:05:00+05:30",
+      "amount": 1500,
+      "method": "Card · HDFC ···· 4417",
+      "breakdown": [
+        { "label": "Challan fine", "amount": 2000 },
+        { "label": "Convenience fee", "amount": 200 },
+        { "label": "Fee waived under your plan", "amount": -200 },
+        { "label": "Road safety pledge reward", "amount": -500 }
+      ],
+      "challanNos": ["DL60917221026190412"],
+      "ticketId": "LT-1016",
+      "relatedId": "txn-008"
+    },
+    {
+      "id": "txn-006",
+      "txnId": "TXN-78120",
+      "direction": "credit",
+      "kind": "benefitAdded",
+      "status": "success",
+      "title": "On-site lawyer visits added",
+      "detail": "Roadcare Max started for 2026-27",
+      "createdAt": "2026-09-15T00:05:00+05:30",
+      "benefit": { "kind": "onsite", "count": 2, "worth": 5000 },
+      "method": "Roadcare Max plan"
+    },
+    {
+      "id": "txn-005",
+      "txnId": "TXN-78119",
+      "direction": "credit",
+      "kind": "benefitAdded",
+      "status": "success",
+      "title": "Fee-free challans added",
+      "detail": "Roadcare Max started for 2026-27",
+      "createdAt": "2026-09-15T00:05:00+05:30",
+      "benefit": { "kind": "freeChallan", "count": 6, "worth": 1200 },
+      "method": "Roadcare Max plan"
+    },
+    {
+      "id": "txn-004",
+      "txnId": "TXN-76533",
+      "direction": "debit",
+      "kind": "challanPayment",
+      "status": "success",
+      "title": "Challan payment",
+      "detail": "Jumping a red light",
+      "createdAt": "2026-08-16T12:40:00+05:30",
+      "amount": 1200,
+      "method": "UPI · rohan@okhdfc",
+      "breakdown": [
+        { "label": "Challan fine", "amount": 1000 },
+        { "label": "Convenience fee", "amount": 200 }
+      ],
+      "challanNos": ["DL60917220814112207"],
+      "ticketId": "LT-1009"
+    },
+    {
+      "id": "txn-003",
+      "txnId": "TXN-75102",
+      "direction": "debit",
+      "kind": "challanPayment",
+      "status": "success",
+      "title": "Challan payment",
+      "detail": "Driving without a valid PUC certificate",
+      "createdAt": "2026-07-05T10:12:00+05:30",
+      "amount": 10200,
+      "method": "Net banking · SBI",
+      "breakdown": [
+        { "label": "Challan fine", "amount": 10000 },
+        { "label": "Convenience fee", "amount": 200 }
+      ],
+      "challanNos": ["DL60917220703081945"],
+      "ticketId": "LT-0998"
+    }
+  ]
+}

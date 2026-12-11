@@ -1,0 +1,310 @@
+{
+  "_meta": {
+    "models": {
+      "insurer": "The partner insurance company that bundles LOTS247 assistance into the motor policy.",
+      "user": "The signed-in policyholder.",
+      "notCovered": "Things the plan does not include, and where the user should go for them.",
+      "subscriptions": "Each Roadcare plan the user holds: the Plan (name, price, term, waiting periods, assistance number and service buckets with usage), the Policy that entitles it and the one Vehicle it covers. My plan shows one at a time and lets the user switch."
+    },
+    "relationships": [
+      "The Insurer offers each Plan and issued each Policy",
+      "The User holds one or more subscriptions; each pairs a Plan with its Policy and the one Vehicle it covers",
+      "Each bucket in a Plan lists entitlements; limited ones show usage for that subscription"
+    ]
+  },
+  "today": "2026-12-08",
+  "insurer": {
+    "name": "ICICI Lombard General Insurance",
+    "shortName": "ICICI Lombard",
+    "logoUrl": "/brand/icici-lombard.png"
+  },
+  "subscriptions": [
+    {
+      "id": "sub-swift",
+      "plan": {
+        "name": "Roadcare Max",
+        "termMonths": 12,
+        "assistNumber": "1800-121-247247",
+        "includedBuckets": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "buckets": [
+          {
+            "id": "A",
+            "name": "Legal assistance",
+            "summary": "A lawyer on your side whenever you're stopped, detained or in an accident.",
+            "ctaLabel": "Get legal help",
+            "entitlements": [
+              {
+                "label": "On-call support",
+                "detail": "24x7 lawyer on the phone",
+                "value": "Unlimited"
+              },
+              {
+                "label": "On-the-spot lawyer consultation",
+                "detail": "A lawyer comes to the police station or incident spot",
+                "usage": {
+                  "used": 1,
+                  "limit": 2,
+                  "period": "this plan year"
+                }
+              },
+              {
+                "label": "FIR filing service",
+                "detail": "Fixed scope; other on-the-spot legal work at member rates",
+                "usage": {
+                  "used": 0,
+                  "limit": 1,
+                  "period": "this plan year"
+                }
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "name": "Traffic challans",
+            "summary": "We find challans on your vehicle and resolve them for you.",
+            "ctaLabel": "Check challans",
+            "entitlements": [
+              {
+                "label": "View challans",
+                "value": "Unlimited"
+              },
+              {
+                "label": "Real-time challan alerts",
+                "value": "Included"
+              },
+              {
+                "label": "Resolve online challans",
+                "usage": {
+                  "used": 1,
+                  "limit": 6,
+                  "period": "this plan year"
+                }
+              },
+              {
+                "label": "Resolve court / Lok Adalat challans",
+                "usage": {
+                  "used": 0,
+                  "limit": 2,
+                  "period": "this plan year"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "name": "Documents and RTO",
+            "summary": "RC, licence, fitness and transfer work, arranged for you.",
+            "ctaLabel": "Get RTO help",
+            "entitlements": [
+              {
+                "label": "RTO assistance",
+                "detail": "RC, licence, fitness, ownership transfer and number updates",
+                "value": "Priority"
+              },
+              {
+                "label": "Doorstep paperwork",
+                "detail": "Government charges are payable by you",
+                "value": "Included"
+              }
+            ]
+          },
+          {
+            "id": "D",
+            "name": "PUC and insurance",
+            "summary": "Reminders 30, 7 and 1 days before expiry by SMS or WhatsApp.",
+            "ctaLabel": "See reminders",
+            "entitlements": [
+              {
+                "label": "PUC renewal notification",
+                "value": "Included"
+              },
+              {
+                "label": "Insurance renewal notification",
+                "value": "Included"
+              }
+            ]
+          }
+        ],
+        "price": "₹2,498",
+        "priceNote": "a year, per vehicle, incl. GST",
+        "termOptions": "1 year or 3 years (₹4,980)",
+        "waitingPeriods": [
+          {
+            "label": "Helpline and challans",
+            "value": "From day one"
+          },
+          {
+            "label": "On-the-spot lawyer visits",
+            "value": "After 7 days"
+          },
+          {
+            "label": "FIR filing service",
+            "value": "After 30 days"
+          }
+        ]
+      },
+      "policy": {
+        "policyNumber": "3001/48213790/00/000",
+        "status": "active",
+        "startDate": "2026-09-15",
+        "endDate": "2027-09-14",
+        "verificationState": "verified"
+      },
+      "vehicle": {
+        "registrationNo": "DL01AB1234",
+        "makeModel": "Maruti Suzuki Swift VXi"
+      }
+    },
+    {
+      "id": "sub-creta",
+      "plan": {
+        "name": "Roadcare Plus",
+        "termMonths": 12,
+        "assistNumber": "1800-121-247247",
+        "includedBuckets": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "buckets": [
+          {
+            "id": "A",
+            "name": "Legal assistance",
+            "summary": "A lawyer on your side whenever you're stopped, detained or in an accident.",
+            "ctaLabel": "Get legal help",
+            "entitlements": [
+              {
+                "label": "On-call support",
+                "detail": "24x7 lawyer on the phone",
+                "value": "Unlimited"
+              },
+              {
+                "label": "On-the-spot lawyer consultation",
+                "detail": "A lawyer comes to the police station or incident spot",
+                "usage": {
+                  "used": 0,
+                  "limit": 1,
+                  "period": "this plan year"
+                }
+              },
+              {
+                "label": "On-the-spot legal works",
+                "detail": "At member rates",
+                "value": "Member rate card"
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "name": "Traffic challans",
+            "summary": "We find challans on your vehicle and resolve them for you.",
+            "ctaLabel": "Check challans",
+            "entitlements": [
+              {
+                "label": "View challans",
+                "value": "Unlimited"
+              },
+              {
+                "label": "Real-time challan alerts",
+                "value": "Included"
+              },
+              {
+                "label": "Resolve online challans",
+                "usage": {
+                  "used": 2,
+                  "limit": 4,
+                  "period": "this plan year"
+                }
+              },
+              {
+                "label": "Resolve court / Lok Adalat challans",
+                "usage": {
+                  "used": 0,
+                  "limit": 1,
+                  "period": "this plan year"
+                }
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "name": "Documents and RTO",
+            "summary": "RC, licence, fitness and transfer work, arranged for you.",
+            "ctaLabel": "Get RTO help",
+            "entitlements": [
+              {
+                "label": "RTO assistance",
+                "detail": "RC, licence, fitness, ownership transfer and number updates",
+                "value": "Priority"
+              }
+            ]
+          },
+          {
+            "id": "D",
+            "name": "PUC and insurance",
+            "summary": "Reminders 30, 7 and 1 days before expiry by SMS or WhatsApp.",
+            "ctaLabel": "See reminders",
+            "entitlements": [
+              {
+                "label": "PUC renewal notification",
+                "value": "Included"
+              },
+              {
+                "label": "Insurance renewal notification",
+                "value": "Included"
+              }
+            ]
+          }
+        ],
+        "price": "₹1,498",
+        "priceNote": "a year, per vehicle, incl. GST",
+        "termOptions": "1 year or 3 years (₹2,998)",
+        "waitingPeriods": [
+          {
+            "label": "Helpline and challans",
+            "value": "From day one"
+          },
+          {
+            "label": "On-the-spot lawyer visits",
+            "value": "After 7 days"
+          }
+        ]
+      },
+      "policy": {
+        "policyNumber": "3001/51190422/00/000",
+        "status": "active",
+        "startDate": "2025-12-31",
+        "endDate": "2026-12-30",
+        "verificationState": "verified"
+      },
+      "vehicle": {
+        "registrationNo": "HR26DQ5521",
+        "makeModel": "Hyundai Creta SX"
+      }
+    }
+  ],
+  "user": {
+    "name": "Rohan Mehta",
+    "mobile": "98765 43210"
+  },
+  "notCovered": [
+    {
+      "item": "Challan amounts and government fees",
+      "instead": "These are paid by you; we handle the process."
+    },
+    {
+      "item": "On-the-spot legal work beyond the FIR service",
+      "instead": "Available at member rates when you need it."
+    },
+    {
+      "item": "Policy purchase, renewal or insurance claims",
+      "instead": "Contact ICICI Lombard directly."
+    }
+  ]
+}

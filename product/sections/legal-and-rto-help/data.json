@@ -1,0 +1,256 @@
+{
+  "_meta": {
+    "models": {
+      "plan": "The insurer's assistance plan. Here it decides which tabs show (A Legal, C RTO), the 24x7 assistance number and how many on-site lawyer visits are allowed.",
+      "user": "The signed-in policyholder. Their mobile number prefills the on-site request form.",
+      "vehicle": "The vehicle the policy covers; requests are raised against it.",
+      "onsiteUsage": "How many on-site lawyer visits the policy has used this policy year, out of the plan's limit.",
+      "caseTypes": "The kinds of legal situations a user can ask a lawyer about, for call-backs and on-site visits.",
+      "incidentStates": "States the call-back form offers for where the incident happened, each with its cities.",
+      "authorities": "Authorities that may be involved in an incident, offered as a choice on the call-back form.",
+      "rtoServices": "Document and RTO services a user can ask a LOTS247 expert for guidance on, by phone.",
+      "tickets": "Trackable requests created from this page: call-backs, on-site visits and RTO guidance. Each moves from Open to In progress to Closed."
+    },
+    "relationships": [
+      "The Plan's included buckets decide which tabs appear: A shows Legal, C shows RTO",
+      "On-site usage belongs to the Policy and is counted against the Plan's on-site limit",
+      "Each call-back or on-site Ticket records one Case Type",
+      "Each RTO guidance Ticket records one RTO Service and an optional note",
+      "Tickets are raised by the User for their Vehicle and also appear in My tickets"
+    ]
+  },
+  "plan": {
+    "includedBuckets": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "assistNumber": "1800-121-247247",
+    "onsiteLimit": 2
+  },
+  "user": {
+    "id": "usr-48213",
+    "mobile": "98765 43210"
+  },
+  "vehicle": {
+    "registrationNo": "DL01AB1234",
+    "makeModel": "Maruti Suzuki Swift VXi"
+  },
+  "onsiteUsage": {
+    "kind": "onsite",
+    "used": 1,
+    "limit": 2,
+    "period": "2026-27"
+  },
+  "caseTypes": [
+    {
+      "id": "theft",
+      "label": "Theft",
+      "description": "Vehicle or contents stolen"
+    },
+    {
+      "id": "detention",
+      "label": "Detention",
+      "description": "Stopped or held by police"
+    },
+    {
+      "id": "bail",
+      "label": "Bail",
+      "description": "Help securing bail"
+    },
+    {
+      "id": "accident",
+      "label": "Accident",
+      "description": "Road accident, injury or damage"
+    },
+    {
+      "id": "fir",
+      "label": "FIR",
+      "description": "Filing or responding to an FIR"
+    },
+    {
+      "id": "superdari",
+      "label": "Superdari",
+      "description": "Getting a seized vehicle released on superdari"
+    },
+    {
+      "id": "impounding",
+      "label": "Vehicle impound",
+      "description": "Vehicle impounded by police or RTO"
+    },
+    {
+      "id": "eway-bill",
+      "label": "E-way bill",
+      "description": "Goods vehicle stopped over e-way bill issues"
+    },
+    {
+      "id": "others",
+      "label": "Others",
+      "description": "Something else on the road"
+    }
+  ],
+  "incidentStates": [
+    {
+      "name": "Delhi",
+      "cities": [
+        "New Delhi",
+        "Dwarka",
+        "Rohini",
+        "Saket"
+      ]
+    },
+    {
+      "name": "Haryana",
+      "cities": [
+        "Gurugram",
+        "Faridabad",
+        "Panipat",
+        "Ambala"
+      ]
+    },
+    {
+      "name": "Uttar Pradesh",
+      "cities": [
+        "Noida",
+        "Ghaziabad",
+        "Lucknow",
+        "Agra"
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "cities": [
+        "Mumbai",
+        "Pune",
+        "Nagpur",
+        "Thane"
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "cities": [
+        "Bengaluru",
+        "Mysuru",
+        "Mangaluru"
+      ]
+    },
+    {
+      "name": "Rajasthan",
+      "cities": [
+        "Jaipur",
+        "Udaipur",
+        "Jodhpur"
+      ]
+    }
+  ],
+  "authorities": [
+    "Traffic police",
+    "Local police station",
+    "RTO / Transport department",
+    "GST / Commercial tax",
+    "Court",
+    "Other"
+  ],
+  "rtoServices": [
+    {
+      "id": "rc-renewal",
+      "name": "RC renewal",
+      "group": "rc",
+      "description": "Renew your registration certificate"
+    },
+    {
+      "id": "rc-retrieval",
+      "name": "RC retrieval",
+      "group": "rc",
+      "description": "Duplicate RC if lost or damaged"
+    },
+    {
+      "id": "dl-retrieval",
+      "name": "Licence retrieval",
+      "group": "licence",
+      "description": "Duplicate driving licence"
+    },
+    {
+      "id": "dl-renewal",
+      "name": "Licence renewal",
+      "group": "licence",
+      "description": "Renew an expiring licence"
+    },
+    {
+      "id": "fitness-retrieval",
+      "name": "Fitness retrieval",
+      "group": "fitness",
+      "description": "Copy of your fitness certificate"
+    },
+    {
+      "id": "fitness-renewal",
+      "name": "Fitness renewal",
+      "group": "fitness",
+      "description": "Renew fitness for older or commercial vehicles"
+    },
+    {
+      "id": "ownership-transfer",
+      "name": "Ownership transfer",
+      "group": "ownership",
+      "description": "Move the vehicle to a new owner"
+    },
+    {
+      "id": "number-update",
+      "name": "Number updating",
+      "group": "ownership",
+      "description": "Update the mobile number on your RC"
+    },
+    {
+      "id": "puc-renewal",
+      "name": "PUC renewal",
+      "group": "other",
+      "description": "Get a fresh pollution certificate"
+    },
+    {
+      "id": "insurance-renewal",
+      "name": "Insurance renewal",
+      "group": "other",
+      "description": "Renew your motor insurance"
+    },
+    {
+      "id": "others",
+      "name": "Others",
+      "group": "other",
+      "description": "Any other RTO or document work"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-1042",
+      "ticketId": "LT-1042",
+      "type": "callBack",
+      "caseTypeId": "detention",
+      "detail": "Call-back requested for Detention · DL01AB1234",
+      "status": "open",
+      "createdAt": "2026-12-08T17:42:00+05:30",
+      "expectedBy": "2026-12-08T18:12:00+05:30"
+    },
+    {
+      "id": "tkt-1043",
+      "ticketId": "LT-1043",
+      "type": "onsite",
+      "caseTypeId": "accident",
+      "detail": "On-site lawyer requested for Accident at Ring Road, near Lajpat Nagar flyover, New Delhi",
+      "status": "open",
+      "createdAt": "2026-12-08T17:45:00+05:30",
+      "expectedBy": "2026-12-08T19:45:00+05:30"
+    },
+    {
+      "id": "tkt-1044",
+      "ticketId": "LT-1044",
+      "type": "rtoGuidance",
+      "rtoServiceId": "rc-retrieval",
+      "note": "Lost my RC wallet on the metro last week",
+      "detail": "Guidance requested for RC retrieval",
+      "status": "open",
+      "createdAt": "2026-12-08T17:48:00+05:30",
+      "expectedBy": "2026-12-09T17:48:00+05:30"
+    }
+  ]
+}

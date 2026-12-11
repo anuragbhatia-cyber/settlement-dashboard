@@ -1,0 +1,312 @@
+{
+  "_meta": {
+    "models": {
+      "insurer": "The partner insurance company that bundles LOTS247 assistance into its motor policies. Its name and logo co-brand the dashboard.",
+      "user": "The policyholder signed in with their mobile number. Their match state shows whether they were found in the insurer feed, added their vehicle themselves, or have provisional access.",
+      "subscriptions": "Each Roadcare plan the user holds: the Plan (which service buckets and limits), the Policy that entitles it, the one Vehicle it covers, EntitlementUsage (on-site visits, fee-free challans used this period) and a Summary of live counts. Home shows one subscription at a time and lets the user switch."
+    },
+    "relationships": [
+      "The Insurer offers each Plan and issued each Policy",
+      "The User holds one or more subscriptions; each pairs a Plan with the Policy and the one Vehicle it covers",
+      "EntitlementUsage records belong to a subscription and are measured against its Plan's limits",
+      "Home shows the active subscription; switching changes the plan, vehicle, benefits and alerts together"
+    ]
+  },
+  "insurer": {
+    "id": "ins-icici-lombard",
+    "name": "ICICI Lombard General Insurance",
+    "shortName": "ICICI Lombard",
+    "logoUrl": "/brand/icici-lombard.png"
+  },
+  "user": {
+    "id": "usr-48213",
+    "mobile": "98765 43210",
+    "matchState": "matched"
+  },
+  "subscriptions": [
+    {
+      "id": "sub-swift",
+      "plan": {
+        "id": "plan-icl-roadcare-max",
+        "name": "Roadcare Max",
+        "termMonths": 12,
+        "includedBuckets": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "onsiteLimit": 2,
+        "freeChallanLimit": 6,
+        "convenienceFee": 200,
+        "assistNumber": "1800-121-247247",
+        "buckets": [
+          {
+            "id": "A",
+            "name": "Legal assistance",
+            "summary": "Talk to a lawyer 24x7, get a call-back for your case, or have one come to you.",
+            "features": [
+              {
+                "label": "24x7 on-call support",
+                "value": "Unlimited"
+              },
+              {
+                "label": "On-site lawyer",
+                "value": "2 per year"
+              }
+            ],
+            "entitlements": [
+              "24x7 on-call lawyer, unlimited",
+              "Call-back by case type: theft, detention, bail, accident, FIR and more",
+              "On-site lawyer visit, 2 per year"
+            ],
+            "ctaLabel": "Get legal help"
+          },
+          {
+            "id": "B",
+            "name": "Traffic challans",
+            "summary": "We find challans on your vehicle and help you clear online ones with no convenience fee.",
+            "features": [
+              {
+                "label": "Online and court discovery",
+                "value": "Included"
+              },
+              {
+                "label": "Challan notifications",
+                "value": "Included"
+              },
+              {
+                "label": "Online resolution",
+                "value": "No fee on 6 a year"
+              }
+            ],
+            "entitlements": [
+              "Online and court challan discovery",
+              "Alerts when a new challan is found",
+              "Convenience fee waived on 6 online challans a year"
+            ],
+            "ctaLabel": "Check challans"
+          },
+          {
+            "id": "C",
+            "name": "Documents and RTO",
+            "summary": "Expert guidance on RC, licence, fitness, ownership transfer and number updates.",
+            "features": [
+              {
+                "label": "RC, licence and fitness",
+                "value": "Guidance"
+              },
+              {
+                "label": "Ownership and number update",
+                "value": "Guidance"
+              }
+            ],
+            "entitlements": [
+              "Guidance on RC renewal and retrieval, licence retrieval and renewal, fitness retrieval and renewal, ownership transfer and number updating, by phone from a LOTS247 expert"
+            ],
+            "ctaLabel": "Get RTO help"
+          },
+          {
+            "id": "D",
+            "name": "PUC and insurance",
+            "summary": "Get reminded before your PUC certificate or insurance expires.",
+            "features": [
+              {
+                "label": "PUCC notification",
+                "value": "Included"
+              },
+              {
+                "label": "Insurance notification",
+                "value": "Included"
+              }
+            ],
+            "entitlements": [
+              "PUCC expiry reminders",
+              "Insurance expiry reminders"
+            ],
+            "ctaLabel": "See reminders"
+          }
+        ]
+      },
+      "policy": {
+        "id": "pol-77120",
+        "policyNumber": "3001/48213790/00/000",
+        "status": "active",
+        "startDate": "2026-09-15",
+        "endDate": "2027-09-14",
+        "verificationState": "verified"
+      },
+      "vehicle": {
+        "id": "veh-3391",
+        "registrationNo": "DL01AB1234",
+        "makeModel": "Maruti Suzuki Swift VXi",
+        "registrationDate": "2021-03-14",
+        "insuranceValidTo": "2027-09-14",
+        "pucValidTo": "2026-12-20",
+        "rcFetchedAt": "2026-12-08T09:42:00+05:30"
+      },
+      "entitlementUsage": [
+        {
+          "kind": "onsite",
+          "used": 1,
+          "limit": 2,
+          "period": "2026-27"
+        },
+        {
+          "kind": "freeChallan",
+          "used": 1,
+          "limit": 6,
+          "period": "2026-27"
+        }
+      ],
+      "summary": {
+        "pendingChallans": 4,
+        "pendingChallanAmount": 5500,
+        "ticketsRaised": 7,
+        "openTickets": 3
+      }
+    },
+    {
+      "id": "sub-creta",
+      "plan": {
+        "id": "plan-icl-roadcare-plus",
+        "name": "Roadcare Plus",
+        "termMonths": 12,
+        "includedBuckets": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "onsiteLimit": 1,
+        "freeChallanLimit": 4,
+        "convenienceFee": 200,
+        "assistNumber": "1800-121-247247",
+        "buckets": [
+          {
+            "id": "A",
+            "name": "Legal assistance",
+            "summary": "Talk to a lawyer 24x7, get a call-back for your case, or have one come to you.",
+            "features": [
+              {
+                "label": "24x7 on-call support",
+                "value": "Unlimited"
+              },
+              {
+                "label": "On-site lawyer",
+                "value": "1 per year"
+              }
+            ],
+            "entitlements": [
+              "24x7 on-call lawyer, unlimited",
+              "Call-back by case type: theft, detention, bail, accident, FIR and more",
+              "On-site lawyer visit, 1 per year"
+            ],
+            "ctaLabel": "Get legal help"
+          },
+          {
+            "id": "B",
+            "name": "Traffic challans",
+            "summary": "We find challans on your vehicle and help you clear online ones with no convenience fee.",
+            "features": [
+              {
+                "label": "Online and court discovery",
+                "value": "Included"
+              },
+              {
+                "label": "Challan notifications",
+                "value": "Included"
+              },
+              {
+                "label": "Online resolution",
+                "value": "No fee on 4 a year"
+              }
+            ],
+            "entitlements": [
+              "Online and court challan discovery",
+              "Alerts when a new challan is found",
+              "Convenience fee waived on 4 online challans a year"
+            ],
+            "ctaLabel": "Check challans"
+          },
+          {
+            "id": "C",
+            "name": "Documents and RTO",
+            "summary": "Expert guidance on RC, licence, fitness, ownership transfer and number updates.",
+            "features": [
+              {
+                "label": "RC, licence and fitness",
+                "value": "Guidance"
+              },
+              {
+                "label": "Ownership and number update",
+                "value": "Guidance"
+              }
+            ],
+            "entitlements": [
+              "Guidance on RC renewal and retrieval, licence retrieval and renewal, fitness retrieval and renewal, ownership transfer and number updating, by phone from a LOTS247 expert"
+            ],
+            "ctaLabel": "Get RTO help"
+          },
+          {
+            "id": "D",
+            "name": "PUC and insurance",
+            "summary": "Get reminded before your PUC certificate or insurance expires.",
+            "features": [
+              {
+                "label": "PUCC notification",
+                "value": "Included"
+              },
+              {
+                "label": "Insurance notification",
+                "value": "Included"
+              }
+            ],
+            "entitlements": [
+              "PUCC expiry reminders",
+              "Insurance expiry reminders"
+            ],
+            "ctaLabel": "See reminders"
+          }
+        ]
+      },
+      "policy": {
+        "id": "pol-81544",
+        "policyNumber": "3001/51190422/00/000",
+        "status": "active",
+        "startDate": "2025-12-31",
+        "endDate": "2026-12-30",
+        "verificationState": "verified"
+      },
+      "vehicle": {
+        "id": "veh-4410",
+        "registrationNo": "HR26DQ5521",
+        "makeModel": "Hyundai Creta SX",
+        "registrationDate": "2023-07-02",
+        "insuranceValidTo": "2026-12-30",
+        "pucValidTo": "2027-05-10",
+        "rcFetchedAt": "2026-12-08T09:42:00+05:30"
+      },
+      "entitlementUsage": [
+        {
+          "kind": "onsite",
+          "used": 0,
+          "limit": 1,
+          "period": "2026"
+        },
+        {
+          "kind": "freeChallan",
+          "used": 2,
+          "limit": 4,
+          "period": "2026"
+        }
+      ],
+      "summary": {
+        "pendingChallans": 0,
+        "pendingChallanAmount": 0,
+        "ticketsRaised": 2,
+        "openTickets": 0
+      }
+    }
+  ]
+}

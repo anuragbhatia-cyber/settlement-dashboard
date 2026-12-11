@@ -1,0 +1,432 @@
+{
+  "_meta": {
+    "models": {
+      "vehicle": "The vehicle the policy covers. Its PUC and insurance expiry dates come from RC data.",
+      "reminders": "Expiry alerts for the vehicle's PUC certificate and insurance. Each can be turned on or off and sent by SMS, WhatsApp or both, 30, 7 and 1 days before expiry.",
+      "tickets": "Every service request the user has raised, in the portal or by phone: call-backs, on-site lawyer visits, RTO guidance, challan resolution and phone requests. Each moves from Open to In progress to Closed.",
+      "timeline": "The history of a ticket: status changes and notes from LOTS247 agents and lawyers, oldest first.",
+      "vehicleProfiles": "Every vehicle the user can switch between on the My vehicle page, each with RC details from Vahan, insurance and PUC certificates with their validity, and a summary of pending challans.",
+      "notifications": "Updates sent to the user: ticket progress, new challans, expiry reminders and plan changes. Each is read or unread and can open the page it is about."
+    },
+    "relationships": [
+      "Each Reminder belongs to the Vehicle and tracks one document (PUCC or insurance)",
+      "Each Ticket belongs to the User and contains a Timeline of events",
+      "Challan resolution Tickets reference the challans they paid for",
+      "Tickets raised by phone appear here alongside those raised in the portal",
+      "Each Vehicle Profile extends the Vehicle with RC, insurance, PUC and pending-challan details",
+      "A Notification can point to a Ticket, the Challans page, Reminders or My plan"
+    ]
+  },
+  "vehicle": {
+    "registrationNo": "DL01AB1234",
+    "makeModel": "Maruti Suzuki Swift VXi"
+  },
+  "vehicleProfiles": [
+    {
+      "registrationNo": "DL01AB1234",
+      "make": "Maruti Suzuki",
+      "model": "Swift VXi",
+      "imageUrl": null,
+      "rc": {
+        "status": "active",
+        "ownerName": "Rohan Mehta",
+        "registeredOn": "2021-03-14",
+        "validTill": "2036-03-13",
+        "rto": "Delhi Central, DL-01",
+        "vehicleClass": "Motor car (LMV)",
+        "fuel": "Petrol",
+        "chassisNo": "MA3•••••••••45678",
+        "engineNo": "K12M•••3456"
+      },
+      "insurance": {
+        "insurer": "ICICI Lombard General Insurance",
+        "policyNumber": "3001/48213790/00/000",
+        "validFrom": "2026-09-15",
+        "validTill": "2027-09-14"
+      },
+      "pucc": {
+        "certificateNo": "DL00100234567",
+        "validTill": "2026-12-20"
+      },
+      "challans": {
+        "pendingCount": 4,
+        "pendingAmount": 5500
+      }
+    },
+    {
+      "registrationNo": "HR26DQ5521",
+      "make": "Hyundai",
+      "model": "Creta SX",
+      "imageUrl": null,
+      "rc": {
+        "status": "active",
+        "ownerName": "Rohan Mehta",
+        "registeredOn": "2023-07-02",
+        "validTill": "2038-07-01",
+        "rto": "Gurugram, HR-26",
+        "vehicleClass": "Motor car (LMV)",
+        "fuel": "Diesel",
+        "chassisNo": "MALC•••••••••81234",
+        "engineNo": "D4FB•••7712"
+      },
+      "insurance": {
+        "insurer": "ICICI Lombard General Insurance",
+        "policyNumber": "3001/51190422/00/000",
+        "validFrom": "2025-12-31",
+        "validTill": "2026-12-30"
+      },
+      "pucc": {
+        "certificateNo": "HR02600987654",
+        "validTill": "2027-05-10"
+      },
+      "challans": {
+        "pendingCount": 0,
+        "pendingAmount": 0
+      }
+    }
+  ],
+  "today": "2026-12-08",
+  "reminders": [
+    {
+      "id": "rem-pucc",
+      "kind": "pucc",
+      "documentName": "PUC certificate",
+      "expiry": "2026-12-20",
+      "enabled": true,
+      "channels": [
+        "sms",
+        "whatsapp"
+      ],
+      "schedule": [
+        {
+          "daysBefore": 30,
+          "date": "2026-11-20",
+          "sent": true
+        },
+        {
+          "daysBefore": 7,
+          "date": "2026-12-13",
+          "sent": false
+        },
+        {
+          "daysBefore": 1,
+          "date": "2026-12-19",
+          "sent": false
+        }
+      ]
+    },
+    {
+      "id": "rem-insurance",
+      "kind": "insurance",
+      "documentName": "Insurance",
+      "expiry": "2027-09-14",
+      "enabled": true,
+      "channels": [
+        "whatsapp"
+      ],
+      "schedule": [
+        {
+          "daysBefore": 30,
+          "date": "2027-08-15",
+          "sent": false
+        },
+        {
+          "daysBefore": 7,
+          "date": "2027-09-07",
+          "sent": false
+        },
+        {
+          "daysBefore": 1,
+          "date": "2027-09-13",
+          "sent": false
+        }
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-1041",
+      "ticketId": "LT-1041",
+      "type": "callBack",
+      "channel": "portal",
+      "title": "Call-back · Detention",
+      "detail": "Stopped at a checkpoint on NH-48 near Rajokri; asked to produce documents.",
+      "status": "open",
+      "createdAt": "2026-12-08T15:20:00+05:30",
+      "updatedAt": "2026-12-08T15:20:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-12-08T15:20:00+05:30",
+          "kind": "status",
+          "status": "open",
+          "text": "Call-back requested from the portal"
+        }
+      ]
+    },
+    {
+      "id": "tkt-1038",
+      "ticketId": "LT-1038",
+      "type": "rtoGuidance",
+      "channel": "portal",
+      "title": "RTO guidance · RC renewal",
+      "detail": "RC is due for renewal in March 2027; want to know the documents and fees.",
+      "status": "inProgress",
+      "createdAt": "2026-12-02T11:05:00+05:30",
+      "updatedAt": "2026-12-03T16:40:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-12-02T11:05:00+05:30",
+          "kind": "status",
+          "status": "open",
+          "text": "Guidance requested from the portal"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-12-03T10:15:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "Assigned to an RTO expert",
+          "by": "LOTS247 Support"
+        },
+        {
+          "id": "ev-3",
+          "at": "2026-12-03T16:40:00+05:30",
+          "kind": "note",
+          "text": "Called and shared the document checklist on WhatsApp. Will follow up on 10 Dec once Form 25 is ready.",
+          "by": "Rakesh, RTO expert"
+        }
+      ]
+    },
+    {
+      "id": "tkt-1031",
+      "ticketId": "LT-1031",
+      "type": "onsite",
+      "channel": "portal",
+      "title": "On-site lawyer · Accident",
+      "detail": "Minor collision with a two-wheeler at Lajpat Nagar; the rider was taken to AIIMS trauma centre and an FIR was registered at Lajpat Nagar police station. Need help with the FIR copy, the vehicle's release and the insurance claim paperwork.",
+      "status": "inProgress",
+      "createdAt": "2026-11-19T20:12:00+05:30",
+      "updatedAt": "2026-11-26T12:30:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-11-19T20:12:00+05:30",
+          "kind": "status",
+          "status": "open",
+          "text": "On-site lawyer requested from the portal"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-11-19T20:20:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "Lawyer assigned",
+          "by": "LOTS247 Support"
+        },
+        {
+          "id": "ev-3",
+          "at": "2026-11-19T21:35:00+05:30",
+          "kind": "note",
+          "text": "Reached Lajpat Nagar police station. Spoke to the IO; FIR copy obtained.",
+          "by": "Adv. Priya Sharma"
+        },
+        {
+          "id": "ev-4",
+          "at": "2026-11-26T12:30:00+05:30",
+          "kind": "note",
+          "text": "Vehicle released on superdari. Claim documents shared with the insurer; awaiting surveyor visit.",
+          "by": "Adv. Priya Sharma"
+        }
+      ]
+    },
+    {
+      "id": "tkt-1024",
+      "ticketId": "LT-1024",
+      "type": "phone",
+      "channel": "phone",
+      "title": "Vehicle impound",
+      "detail": "Car towed from Connaught Place inner circle.",
+      "status": "closed",
+      "createdAt": "2026-10-30T13:48:00+05:30",
+      "updatedAt": "2026-10-30T18:10:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-10-30T13:48:00+05:30",
+          "kind": "status",
+          "status": "open",
+          "text": "Raised on a call to 1800-121-247247"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-10-30T13:55:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "Lawyer on call",
+          "by": "Adv. Imran Khan"
+        },
+        {
+          "id": "ev-3",
+          "at": "2026-10-30T18:10:00+05:30",
+          "kind": "status",
+          "status": "closed",
+          "text": "Vehicle collected from the Kirti Nagar pound after paying the towing charge",
+          "by": "Adv. Imran Khan"
+        }
+      ]
+    },
+    {
+      "id": "tkt-1009",
+      "ticketId": "LT-1009",
+      "type": "challanResolution",
+      "channel": "portal",
+      "title": "Challan resolution · 1 challan",
+      "detail": "Jumping a red light · ₹1,000 paid",
+      "status": "closed",
+      "createdAt": "2026-08-16T10:02:00+05:30",
+      "updatedAt": "2026-08-21T14:30:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-08-16T10:02:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "₹1,000 paid; challan submitted for resolution"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-08-21T14:30:00+05:30",
+          "kind": "status",
+          "status": "closed",
+          "text": "Challan marked paid on the e-challan portal",
+          "by": "Lawyered"
+        }
+      ]
+    },
+    {
+      "id": "tkt-0998",
+      "ticketId": "LT-0998",
+      "type": "challanResolution",
+      "channel": "portal",
+      "title": "Challan resolution · 1 challan",
+      "detail": "Driving without a valid PUC certificate · ₹10,000 paid",
+      "status": "closed",
+      "createdAt": "2026-07-05T09:30:00+05:30",
+      "updatedAt": "2026-07-12T11:00:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-07-05T09:30:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "₹10,200 paid; challan submitted for resolution"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-07-12T11:00:00+05:30",
+          "kind": "status",
+          "status": "closed",
+          "text": "Challan marked paid on the e-challan portal",
+          "by": "Lawyered"
+        }
+      ]
+    },
+    {
+      "id": "tkt-0981",
+      "ticketId": "LT-0981",
+      "type": "phone",
+      "channel": "phone",
+      "title": "Bail guidance",
+      "detail": "Driver detained after a road-rage complaint in Noida.",
+      "status": "closed",
+      "createdAt": "2026-05-26T23:10:00+05:30",
+      "updatedAt": "2026-05-27T12:45:00+05:30",
+      "timeline": [
+        {
+          "id": "ev-1",
+          "at": "2026-05-26T23:10:00+05:30",
+          "kind": "status",
+          "status": "open",
+          "text": "Raised on a call to 1800-121-247247"
+        },
+        {
+          "id": "ev-2",
+          "at": "2026-05-26T23:18:00+05:30",
+          "kind": "status",
+          "status": "inProgress",
+          "text": "Lawyer on call",
+          "by": "Adv. Neha Verma"
+        },
+        {
+          "id": "ev-3",
+          "at": "2026-05-27T12:45:00+05:30",
+          "kind": "status",
+          "status": "closed",
+          "text": "Bail granted at Surajpur court",
+          "by": "Adv. Neha Verma"
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "kind": "ticket",
+      "title": "A lawyer will call you back",
+      "body": "LT-1041 · Detention: Adv. Priya Sharma is assigned and will call you within 30 minutes.",
+      "createdAt": "2026-12-08T15:20:00+05:30",
+      "read": false,
+      "actionLabel": "View ticket",
+      "ticketId": "tkt-1041"
+    },
+    {
+      "id": "ntf-2",
+      "kind": "challan",
+      "title": "New challan on DL01AB1234",
+      "body": "₹500 for parking in a no-parking zone, issued by Delhi Traffic Police.",
+      "createdAt": "2026-12-08T09:10:00+05:30",
+      "read": false,
+      "actionLabel": "Pay now"
+    },
+    {
+      "id": "ntf-3",
+      "kind": "plan",
+      "title": "Your policy is verified",
+      "body": "Roadcare Max on DL01AB1234 is verified. Every service in your plan is now available.",
+      "createdAt": "2026-12-07T11:30:00+05:30",
+      "read": true,
+      "actionLabel": "View plan"
+    },
+    {
+      "id": "ntf-4",
+      "kind": "ticket",
+      "title": "RTO guidance has started",
+      "body": "LT-1038 · RC renewal: our team is working on your request.",
+      "createdAt": "2026-12-03T16:40:00+05:30",
+      "read": true,
+      "actionLabel": "View ticket",
+      "ticketId": "tkt-1038"
+    },
+    {
+      "id": "ntf-5",
+      "kind": "ticket",
+      "title": "Lawyer on the way",
+      "body": "LT-1031 · Accident: your on-site lawyer is on the way to the spot.",
+      "createdAt": "2026-11-26T12:30:00+05:30",
+      "read": true,
+      "actionLabel": "View ticket",
+      "ticketId": "tkt-1031"
+    },
+    {
+      "id": "ntf-6",
+      "kind": "reminder",
+      "title": "PUC expires in 30 days",
+      "body": "The PUC certificate for DL01AB1234 expires on 20 Dec 2026.",
+      "createdAt": "2026-11-20T09:00:00+05:30",
+      "read": true,
+      "actionLabel": "View reminders"
+    }
+  ]
+}

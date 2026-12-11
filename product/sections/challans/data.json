@@ -1,0 +1,168 @@
+{
+  "_meta": {
+    "models": {
+      "vehicle": "The vehicle the policy covers. Challans are found against its registration number.",
+      "challans": "Traffic fines found against the vehicle. Online and court challans can both be paid here. Each moves from Pending to Submitted (in progress) to Paid.",
+      "freeChallanUsage": "How many of the plan's fee-free challans have been used this policy year. The convenience fee is waived on the remaining ones.",
+      "paymentResult": "What the user sees after paying: the ticket created for the payment, the challans submitted and the amount paid.",
+      "coupons": "Offers the user can apply when paying challans. A coupon is made of one or more savings (a road safety pledge reward, LOTS247 member savings, or a flat discount) and may need a minimum challan amount."
+    },
+    "relationships": [
+      "Each Challan belongs to the Vehicle",
+      "Paying for Challans uses up fee-free challans from the plan's allowance",
+      "A payment creates one Ticket that lists the Challans it covers",
+      "Court Challans are paid the same way as online ones",
+      "One Coupon can be applied to a payment; its savings come off the grand total"
+    ]
+  },
+  "vehicle": {
+    "registrationNo": "DL01AB1234",
+    "makeModel": "Maruti Suzuki Swift VXi"
+  },
+  "lastSyncedAt": "2026-12-08T16:55:00+05:30",
+  "convenienceFee": 200,
+  "freeChallanUsage": {
+    "kind": "freeChallan",
+    "used": 0,
+    "limit": 2,
+    "period": "2026-27"
+  },
+  "challans": [
+    {
+      "id": "ch-001",
+      "challanNo": "DL60917221207094301",
+      "offence": "Over-speeding (light motor vehicle)",
+      "date": "2026-11-29T22:14:00+05:30",
+      "location": "Barapullah Elevated Road, near JLN Stadium, New Delhi",
+      "authority": "Delhi Traffic Police",
+      "amount": 2000,
+      "type": "online",
+      "state": "pending",
+      "resolvedByLawyered": false
+    },
+    {
+      "id": "ch-002",
+      "challanNo": "DL60917221118155520",
+      "offence": "Not wearing a seat belt",
+      "date": "2026-11-18T09:02:00+05:30",
+      "location": "Ring Road, Moolchand flyover, New Delhi",
+      "authority": "Delhi Traffic Police",
+      "amount": 1000,
+      "type": "online",
+      "state": "pending",
+      "resolvedByLawyered": false
+    },
+    {
+      "id": "ch-003",
+      "challanNo": "HR51A0029461102611",
+      "offence": "Parking in a no-parking zone",
+      "date": "2026-11-02T18:40:00+05:30",
+      "location": "Sector 29 market, Gurugram",
+      "authority": "Gurugram Traffic Police",
+      "amount": 500,
+      "type": "online",
+      "state": "pending",
+      "resolvedByLawyered": false
+    },
+    {
+      "id": "ch-004",
+      "challanNo": "DL-CT-2026-0418837",
+      "offence": "Dangerous driving and failing to stop when signalled by a police officer, referred to the virtual court for hearing",
+      "date": "2026-10-21T23:31:00+05:30",
+      "location": "Mathura Road, near Ashram Chowk, New Delhi",
+      "authority": "Virtual Court, Delhi",
+      "amount": 2000,
+      "type": "court",
+      "state": "pending",
+      "resolvedByLawyered": false
+    },
+    {
+      "id": "ch-005",
+      "challanNo": "DL60917220814112207",
+      "offence": "Jumping a red light",
+      "date": "2026-08-14T11:22:00+05:30",
+      "location": "ITO crossing, New Delhi",
+      "authority": "Delhi Traffic Police",
+      "amount": 1000,
+      "type": "online",
+      "state": "paid",
+      "resolvedByLawyered": true
+    },
+    {
+      "id": "ch-006",
+      "challanNo": "DL60917220703081945",
+      "offence": "Driving without a valid PUC certificate",
+      "date": "2026-07-03T08:19:00+05:30",
+      "location": "Lodhi Road, New Delhi",
+      "authority": "Delhi Traffic Police",
+      "amount": 10000,
+      "type": "online",
+      "state": "paid",
+      "resolvedByLawyered": true
+    },
+    {
+      "id": "ch-007",
+      "challanNo": "UP16AC0007712026",
+      "offence": "Using a mobile phone while driving",
+      "date": "2026-05-26T17:05:00+05:30",
+      "location": "DND Flyway toll plaza, Noida",
+      "authority": "Noida Traffic Police",
+      "amount": 1000,
+      "type": "online",
+      "state": "paid",
+      "resolvedByLawyered": false
+    }
+  ],
+  "paymentResult": {
+    "ticketId": "LT-1045",
+    "challanIds": [
+      "ch-001",
+      "ch-002"
+    ],
+    "amountPaid": 3000,
+    "feeWaived": 400,
+    "createdAt": "2026-12-08T17:55:00+05:30"
+  },
+  "coupons": [
+    {
+      "code": "ROADSAFETY",
+      "title": "Road Safety coupon",
+      "description": "Take the road safety pledge and save on this payment.",
+      "minAmount": 1000,
+      "parts": [
+        {
+          "kind": "pledge",
+          "title": "Pledge reward",
+          "description": "Applied to follow road safety rules",
+          "amount": 500
+        },
+        {
+          "kind": "lots247",
+          "title": "LOTS247",
+          "description": "Additional savings & exclusive benefits",
+          "amount": 250,
+          "originalAmount": 500,
+          "benefits": [
+            "Priority call-back from a lawyer",
+            "Free RC and licence status checks",
+            "Expiry alerts on WhatsApp"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIRSTPAY",
+      "title": "First payment offer",
+      "description": "Flat ₹200 off your first challan payment on LOTS247.",
+      "minAmount": 500,
+      "parts": [
+        {
+          "kind": "flat",
+          "title": "Flat discount",
+          "description": "On your first challan payment",
+          "amount": 200
+        }
+      ]
+    }
+  ]
+}
