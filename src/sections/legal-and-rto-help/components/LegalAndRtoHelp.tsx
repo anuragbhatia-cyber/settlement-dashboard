@@ -57,7 +57,6 @@ function LegalAndRtoHelpContent({
   rtoServices,
   initialTab,
   confirmation,
-  onCallNow,
   onRequestCallBack,
   onRequestRtoGuidance,
   onViewTickets,
