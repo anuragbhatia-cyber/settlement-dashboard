@@ -565,7 +565,7 @@ function StepForm({
   /** Keeps the button off until the step has what it needs */
   ctaDisabled?: boolean
   footer?: ReactNode
-  /** Shows a back arrow beside the heading */
+  /** Shows a back arrow above the heading */
   onBack?: () => void
   children: ReactNode
 }) {
@@ -576,19 +576,17 @@ function StepForm({
           {icon}
         </span>
       )}
-      <div className="flex items-center gap-3">
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label="Back"
-            className="-ml-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800"
-          >
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-        )}
-        <h2 className="text-3xl leading-tight font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{title}</h2>
-      </div>
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Back"
+          className="mb-4 -ml-2 flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          <ArrowLeft className="h-6 w-6" />
+        </button>
+      )}
+      <h2 className="text-3xl leading-tight font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{subtitle}</p>
       <fieldset disabled={isSubmitting} className="mt-8">
         {children}
