@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import data from '@/../product/sections/home/data.json'
 import { AppShell, LoginFlow } from './components'
@@ -8,6 +8,7 @@ type BucketId = 'A' | 'B' | 'C' | 'D'
 
 /** Preview-only: signing in with this number finds no policy, so the flow asks for the policy number */
 const NO_POLICY_MOBILE = '9876543210'
+const RESEND_COOLDOWN_SECONDS = 30
 
 const allNavItems: Array<NavigationItem & { buckets?: BucketId[] }> = [
   { label: 'Home', href: '/home' },
@@ -44,6 +45,14 @@ export default function ShellPreview() {
   // The number typed on the first step; the demo number below has no policy on it
   const [mobile, setMobile] = useState('9876543210')
   const [activeHref, setActiveHref] = useState('/home')
+  const [resendCooldown, setResendCooldown] = useState(RESEND_COOLDOWN_SECONDS)
+
+  // Resend unlocks once the countdown on the OTP step reaches zero
+  useEffect(() => {
+    if (loginStep !== 'otp' || resendCooldown <= 0) return
+    const id = setTimeout(() => setResendCooldown((s) => s - 1), 1000)
+    return () => clearTimeout(id)
+  }, [loginStep, resendCooldown])
 
   const navigationItems = allNavItems
     .filter((item) => !item.buckets || item.buckets.some((b) => buckets.includes(b)))
@@ -90,18 +99,19 @@ export default function ShellPreview() {
         <LoginFlow
           step={loginStep}
           mobile={`${mobile.slice(0, 5)} ${mobile.slice(5)}`}
-          resendCooldownSeconds={loginStep === 'otp' ? 24 : undefined}
+          resendCooldownSeconds={resendCooldown}
           matchingStage={matchingStage}
           welcome={welcome}
           termsUrl="#terms"
           privacyUrl="#privacy"
           onSubmitMobile={(m) => {
             setMobile(m)
+            setResendCooldown(RESEND_COOLDOWN_SECONDS)
             setLoginStep('otp')
           }}
           onSubmitOtp={runMatching}
           onChangeNumber={() => setLoginStep('mobile')}
-          onResendOtp={() => console.log('Resend OTP')}
+          onResendOtp={() => setResendCooldown(RESEND_COOLDOWN_SECONDS)}
           onSubmitVehicle={runMatching}
           onSubmitPolicy={goToDashboard}
           onContinue={goToDashboard}
