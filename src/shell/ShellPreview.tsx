@@ -39,8 +39,8 @@ export default function ShellPreview() {
   const [view, setView] = useState<'app' | 'login'>('login')
   const [loginStep, setLoginStep] = useState<LoginStep>('mobile')
   const [matchingStage, setMatchingStage] = useState<'policy' | 'rc'>('policy')
-  const [buckets, setBuckets] = useState<BucketId[]>(data.subscriptions[0].plan.includedBuckets as BucketId[])
-  const [matched, setMatched] = useState(true)
+  const buckets = data.subscriptions[0].plan.includedBuckets as BucketId[]
+  const matched = true
   // The number typed on the first step; the demo number below has no policy on it
   const [mobile, setMobile] = useState('9876543210')
   const [activeHref, setActiveHref] = useState('/home')
@@ -53,11 +53,8 @@ export default function ShellPreview() {
   const currentHref =
     ['/my-plan', '/settings', '/profile', '/notifications'].includes(activeHref) || navigationItems.some((i) => i.href === activeHref) ? activeHref : '/home'
 
-  const toggleBucket = (id: BucketId) =>
-    setBuckets((prev) => (prev.includes(id) ? prev.filter((b) => b !== id) : [...prev, id].sort()))
-
   // Simulates the server: match the policy, fetch RC, then welcome.
-  // No policy is found for NO_POLICY_MOBILE (or any number while Matched is off): ask for the policy number instead
+  // No policy is found for NO_POLICY_MOBILE: ask for the policy number instead
   const runMatching = () => {
     setLoginStep('matching')
     setMatchingStage('policy')
@@ -89,57 +86,6 @@ export default function ShellPreview() {
 
   return (
     <div className="relative">
-      {/* Preview-only controls — not part of the product */}
-      <div className="fixed right-4 bottom-24 z-50 md:bottom-4 flex max-w-[calc(100vw-2rem)] flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white/95 p-2 text-xs shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
-        <Segmented
-          options={[
-            ['app', 'Signed in'],
-            ['login', 'Login'],
-          ]}
-          value={view}
-          onChange={(v) => setView(v as 'app' | 'login')}
-        />
-        {view === 'app' ? (
-          <>
-            <span className="text-slate-400">Buckets</span>
-            {(['A', 'B', 'C', 'D'] as BucketId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={buckets.includes(id)}
-                onClick={() => toggleBucket(id)}
-                className="h-7 w-7 rounded-md border border-slate-200 font-semibold text-slate-500 aria-pressed:border-emerald-700 aria-pressed:bg-emerald-700 aria-pressed:text-white dark:border-slate-700"
-              >
-                {id}
-              </button>
-            ))}
-          </>
-        ) : (
-          <>
-            <Segmented
-              options={[
-                ['mobile', 'Mobile'],
-                ['otp', 'OTP'],
-                ['matching', 'Matching'],
-                ['vehicle', 'Vehicle'],
-                ['policy', 'Policy'],
-                ['welcome', 'Welcome'],
-              ]}
-              value={loginStep}
-              onChange={(v) => setLoginStep(v as LoginStep)}
-            />
-            <button
-              type="button"
-              aria-pressed={matched}
-              onClick={() => setMatched((m) => !m)}
-              className="h-7 rounded-md border border-slate-200 px-2 font-medium text-slate-500 aria-pressed:border-emerald-700 aria-pressed:text-emerald-700 dark:border-slate-700 dark:aria-pressed:text-emerald-400"
-            >
-              Matched
-            </button>
-          </>
-        )}
-      </div>
-
       {view === 'login' ? (
         <LoginFlow
           step={loginStep}
@@ -197,28 +143,3 @@ export default function ShellPreview() {
   )
 }
 
-function Segmented({
-  options,
-  value,
-  onChange,
-}: {
-  options: Array<[string, string]>
-  value: string
-  onChange: (value: string) => void
-}) {
-  return (
-    <div className="flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
-      {options.map(([key, label]) => (
-        <button
-          key={key}
-          type="button"
-          aria-pressed={value === key}
-          onClick={() => onChange(key)}
-          className="rounded-md px-2.5 py-1 font-medium text-slate-500 aria-pressed:bg-white aria-pressed:text-slate-900 aria-pressed:shadow-sm dark:text-slate-400 dark:aria-pressed:bg-slate-700 dark:aria-pressed:text-white"
-        >
-          {label}
-        </button>
-      ))}
-    </div>
-  )
-}
