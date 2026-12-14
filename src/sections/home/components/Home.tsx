@@ -201,6 +201,8 @@ function HomeContent({
       {addPlanOpen && (
         <AddPlanDialog
           insuranceProviders={insuranceProviders}
+          // No plan yet: the dialog stays until the user sends their plan details
+          required={!hasPlan}
           onSubmit={(details) => onAddPlan?.(details)}
           onClose={() => setAddPlanOpen(false)}
         />

@@ -119,8 +119,8 @@ export interface HomeProps {
   hasPlan?: boolean
   /** Insurance companies offered in the "Add my plan" dialog */
   insuranceProviders?: string[]
-  /** Called when the user finishes the "Add my plan" dialog, with the vehicle number and chosen insurer */
-  onAddPlan?: (details: { registrationNo: string; insurerName: string }) => void
+  /** Called when the user finishes the "Add my plan" dialog, with the vehicle number, chosen insurer and uploaded insurance document (PDF, JPG or PNG, up to 10 MB) */
+  onAddPlan?: (details: { registrationNo: string; insurerName: string; insuranceDocument: File }) => void
   /** Called when the user taps Call now; the button also opens the dialler via a tel: link */
   onCallNow?: () => void
   /** Called from Request a call back, the on-site visits stat or the Legal assistance card (bucket A) */
