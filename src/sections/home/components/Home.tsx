@@ -28,6 +28,7 @@ function HomeContent({
   onSwitchSubscription,
   onDownloadPolicy,
   onViewPlanDetails,
+  onAddVehicle,
   onCallNow,
   onOpenLegalHelp,
   onOpenChallans,
@@ -52,10 +53,13 @@ function HomeContent({
 
   // What the user should act on, most urgent first
   const attention: AttentionItem[] = []
-  const expiries = [
-    { id: 'puc', name: 'PUC certificate', date: vehicle.pucValidTo },
-    { id: 'insurance', name: 'Insurance', date: vehicle.insuranceValidTo },
-  ]
+  // Expiry dates come from the vehicle's RC, so there are none until a vehicle is added
+  const expiries = vehicle
+    ? [
+        { id: 'puc', name: 'PUC certificate', date: vehicle.pucValidTo },
+        { id: 'insurance', name: 'Insurance', date: vehicle.insuranceValidTo },
+      ]
+    : []
   for (const e of expiries) {
     const days = daysBetween(today, e.date)
     if (days > EXPIRY_WARNING_DAYS) continue
@@ -172,6 +176,7 @@ function HomeContent({
             onSwitchPlan={() => setSwitcherOpen(true)}
             onDownloadPolicy={onDownloadPolicy}
             onViewPlanDetails={onViewPlanDetails}
+            onAddVehicle={onAddVehicle}
           />
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeftRight, ChevronDown, Download, FileText } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown, Download, FileText, Plus } from 'lucide-react'
 import type { Plan, Policy, User, Vehicle } from '@/../product/sections/home/types'
 import { daysBetween, formatDate, plateText } from './format'
 import indEmblem from '../assets/ind-emblem.webp'
@@ -9,13 +9,15 @@ interface CoverCardProps {
   plan: Plan
   policy: Policy
   user: User
-  vehicle: Vehicle
+  /** Null until the user adds their vehicle number; the plate is replaced by an add prompt */
+  vehicle: Vehicle | null
   today: string
   /** How many plans the user holds; with more than one the header offers "Switch" */
   planCount?: number
   onSwitchPlan?: () => void
   onDownloadPolicy?: () => void
   onViewPlanDetails?: () => void
+  onAddVehicle?: () => void
 }
 
 // Overlay colour on the cover photo, by plan tier: Max green, Plus orange, Roadcare blue
@@ -55,6 +57,7 @@ export function CoverCard({
   onSwitchPlan,
   onDownloadPolicy,
   onViewPlanDetails,
+  onAddVehicle,
 }: CoverCardProps) {
   const isProvisional = user.matchState === 'provisional'
   // Insurer-branded plan name only once the policy is matched to the insurer feed
@@ -62,8 +65,8 @@ export function CoverCard({
 
   const tone = toneFor(plan.name)
   const [open, setOpen] = useState(false)
-  const pucDays = daysBetween(today, vehicle.pucValidTo)
-  const insuranceDays = daysBetween(today, vehicle.insuranceValidTo)
+  const pucDays = vehicle ? daysBetween(today, vehicle.pucValidTo) : undefined
+  const insuranceDays = vehicle ? daysBetween(today, vehicle.insuranceValidTo) : undefined
 
   return (
     <section
@@ -103,6 +106,23 @@ export function CoverCard({
 
       {/* Vehicle: compact plate, model and the expand toggle */}
       <div className="flex items-center gap-3 px-4 py-3 sm:px-5 lg:flex-col lg:items-start lg:gap-2">
+        {!vehicle ? (
+          // Signed in with a policy number only: ask for the vehicle where the plate would be
+          <>
+            <button
+              type="button"
+              onClick={onAddVehicle}
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-[8px] border-2 border-dashed border-emerald-600 bg-emerald-50 px-3.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 lg:h-12 lg:rounded-[10px] lg:text-base"
+            >
+              <Plus className="h-4 w-4 shrink-0 lg:h-5 lg:w-5" />
+              Add vehicle number
+            </button>
+            <div className="min-w-0 flex-1 lg:w-full">
+              <p className="text-xs text-slate-500">Unlocks PUC and insurance reminders</p>
+            </div>
+          </>
+        ) : (
+          <>
         {/* Indian HSRP-style plate: silver rim, black inset border, condensed lettering */}
         <div
           role="img"
@@ -120,6 +140,8 @@ export function CoverCard({
         <div className="min-w-0 flex-1 lg:w-full">
           <p className="truncate text-sm font-semibold text-slate-800">{vehicle.makeModel}</p>
         </div>
+          </>
+        )}
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -135,9 +157,13 @@ export function CoverCard({
       {/* Details: collapsible on phones and tablets, always open on desktop */}
       <div id="cover-details" className={`${open ? 'block' : 'hidden'} lg:block`}>
         <dl className="grid grid-cols-2 gap-px border-t border-slate-100 bg-slate-100 dark:border-slate-800 dark:bg-slate-800">
-          <Fact label="Insurance till" value={formatDate(vehicle.insuranceValidTo)} daysLeft={insuranceDays} />
-          <Fact label="PUC till" value={formatDate(vehicle.pucValidTo)} daysLeft={pucDays} />
-          <Fact label="Registered on" value={formatDate(vehicle.registrationDate)} />
+          {vehicle && (
+            <>
+              <Fact label="Insurance till" value={formatDate(vehicle.insuranceValidTo)} daysLeft={insuranceDays} />
+              <Fact label="PUC till" value={formatDate(vehicle.pucValidTo)} daysLeft={pucDays} />
+              <Fact label="Registered on" value={formatDate(vehicle.registrationDate)} />
+            </>
+          )}
           <Fact label="Policy valid till" value={formatDate(policy.endDate)} />
           <Fact label="Policy number" value={policy.policyNumber} wide />
         </dl>

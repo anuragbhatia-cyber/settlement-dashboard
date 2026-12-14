@@ -75,10 +75,11 @@ export default function ShellPreview() {
     setTimeout(() => setLoginStep('welcome'), 2800)
   }
 
-  const goToDashboard = () => {
+  // withoutVehicle: signed in with a policy number, so Home asks for the vehicle number
+  const goToDashboard = (withoutVehicle = false) => {
     // Fullscreen: land on the real Home screen design; otherwise show the shell placeholder
     if (location.pathname.endsWith('/fullscreen')) {
-      navigate('/sections/home/screen-designs/Home/fullscreen')
+      navigate(`/sections/home/screen-designs/Home/fullscreen${withoutVehicle ? '?vehicle=none' : ''}`)
       return
     }
     setActiveHref('/home')
@@ -113,8 +114,8 @@ export default function ShellPreview() {
           onChangeNumber={() => setLoginStep('mobile')}
           onResendOtp={() => setResendCooldown(RESEND_COOLDOWN_SECONDS)}
           onSubmitVehicle={runMatching}
-          onSubmitPolicy={goToDashboard}
-          onContinue={goToDashboard}
+          onSubmitPolicy={() => goToDashboard(true)}
+          onContinue={() => goToDashboard()}
         />
       ) : (
         <AppShell

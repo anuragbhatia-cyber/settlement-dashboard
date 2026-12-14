@@ -19,6 +19,11 @@ export default function HomePreview() {
   const isLoading = usePreviewLoading()
   const navigate = useNavigate()
   const location = useLocation()
+  // ?vehicle=none: the user signed in with a policy number and has no vehicle on file yet
+  const withoutVehicle = new URLSearchParams(location.search).get('vehicle') === 'none'
+  const subscriptions = (data.subscriptions as HomeProps['subscriptions']).map((s) =>
+    withoutVehicle ? { ...s, vehicle: null } : s,
+  )
 
   // Only navigate in the fullscreen preview; the embedded preview just logs
   const open = (screen: keyof typeof screens) => {
@@ -29,12 +34,13 @@ export default function HomePreview() {
   return (
     <Home
       isLoading={isLoading}
-      subscriptions={data.subscriptions as HomeProps['subscriptions']}
+      subscriptions={subscriptions}
       user={data.user as HomeProps['user']}
       onSwitchSubscription={(id) => console.log('Switch plan:', id)}
       today="2026-12-08"
       onDownloadPolicy={() => console.log('Download policy')}
       onViewPlanDetails={() => open('plan')}
+      onAddVehicle={() => console.log('Add vehicle number')}
       onCallNow={() => console.log('Call now tapped')}
       onOpenLegalHelp={() => open('legal')}
       onOpenChallans={() => open('challans')}

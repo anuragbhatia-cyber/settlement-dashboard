@@ -70,10 +70,16 @@ export function PlanSwitcher({ subscriptions, activeId, onSelect, onClose }: Pla
                       </span>
                     </span>
                     <span className="mt-1 block truncate text-sm text-slate-500">
-                      <span className="font-['Roboto_Condensed'] font-bold tracking-wide text-slate-800">
-                        {plateText(s.vehicle.registrationNo)}
-                      </span>{' '}
-                      · {s.vehicle.makeModel}
+                      {s.vehicle ? (
+                        <>
+                          <span className="font-['Roboto_Condensed'] font-bold tracking-wide text-slate-800">
+                            {plateText(s.vehicle.registrationNo)}
+                          </span>{' '}
+                          · {s.vehicle.makeModel}
+                        </>
+                      ) : (
+                        'Vehicle not added yet'
+                      )}
                     </span>
                   </span>
                   {on && (
