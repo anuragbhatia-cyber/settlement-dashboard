@@ -130,6 +130,8 @@ export default function ShellPreview() {
           profileActive={currentHref === '/profile'}
           unreadNotifications={2}
           onOpenNotifications={() => setActiveHref('/notifications')}
+          assistNumber={data.subscriptions[0].plan.assistNumber}
+          onCallLawyer={() => console.log('Call a lawyer now')}
           onOpenSettings={() => setActiveHref('/settings')}
           settingsActive={currentHref === '/settings'}
         >

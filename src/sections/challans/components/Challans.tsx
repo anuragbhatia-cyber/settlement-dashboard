@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { FileSearch, RefreshCw } from 'lucide-react'
+import { BadgeCheck, FileSearch, RefreshCw } from 'lucide-react'
 import type { ChallansProps } from '@/../product/sections/challans/types'
 import { ChallanCard } from './ChallanCard'
 import { PaymentSummaryBar } from './PaymentSummary'
 import { ReviewPage, ReviewSheet } from './ReviewSheet'
 import { PaymentSuccess } from './PaymentSuccess'
-import { computeBreakdown, formatDate, formatTime, todayIso } from './format'
+import { computeBreakdown, formatDate, formatINR, formatTime, todayIso } from './format'
 import { ChallansSkeleton } from './Skeleton'
 
 // Typography: Poppins (heading and body) is applied by the app shell.
@@ -53,6 +53,23 @@ function ChallansContent({
   const selected = payable.filter((c) => selectedIds.includes(c.id))
   const freeLeft = Math.max(freeChallanUsage.limit - freeChallanUsage.used, 0)
   const breakdown = computeBreakdown(selected, convenienceFee, freeLeft, coupon)
+
+  // Convenience fee waiver left on the plan, beside Refresh
+  const feeFreeSummary = (className: string) => (
+    <div
+      className={`${className} items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 dark:border-emerald-500/30 dark:bg-emerald-500/10`}
+    >
+      <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
+      <div className="min-w-0 leading-tight">
+        <p className="text-sm font-semibold text-emerald-900 tabular-nums dark:text-emerald-200">
+          {freeLeft} of {freeChallanUsage.limit} fee-free challans left
+        </p>
+        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80">
+          Convenience fee waived · saves {formatINR(convenienceFee)} each
+        </p>
+      </div>
+    </div>
+  )
 
   const toggle = (id: string) =>
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -131,15 +148,18 @@ function ChallansContent({
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
               Challans
             </h1>
-            <button
-              type="button"
-              onClick={onRefresh}
-              disabled={isRefreshing}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-            >
-              <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-              {isRefreshing ? 'Checking…' : 'Refresh'}
-            </button>
+            <div className="flex shrink-0 items-center gap-3">
+              <button
+                type="button"
+                onClick={onRefresh}
+                disabled={isRefreshing}
+                className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+                {isRefreshing ? 'Checking…' : 'Refresh'}
+              </button>
+              {feeFreeSummary('hidden sm:flex')}
+            </div>
           </div>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             For{' '}
@@ -148,6 +168,8 @@ function ChallansContent({
             </span>{' '}
             · Last synced {formatDate(lastSyncedAt)}, {formatTime(lastSyncedAt)}
           </p>
+          {/* Phones: no room beside Refresh, so the summary sits under the sync line */}
+          {feeFreeSummary('mt-4 flex sm:hidden')}
         </header>
 
         {/* Status menu on the left from lg up; horizontal tabs above the list on smaller screens */}

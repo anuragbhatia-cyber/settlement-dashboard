@@ -388,6 +388,8 @@ export function ScreenDesignFullscreen() {
               }}
               profileActive={params.screenDesignName === 'Profile'}
               unreadNotifications={2}
+              assistNumber="1800-121-247247"
+              onCallLawyer={() => console.log('Call a lawyer now')}
               onOpenNotifications={() => {
                 const notifications = resolveNavTarget('Notifications')
                 if (notifications)
