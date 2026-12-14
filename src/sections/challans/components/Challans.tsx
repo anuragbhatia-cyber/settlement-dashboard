@@ -54,17 +54,17 @@ function ChallansContent({
   const freeLeft = Math.max(freeChallanUsage.limit - freeChallanUsage.used, 0)
   const breakdown = computeBreakdown(selected, convenienceFee, freeLeft, coupon)
 
-  // Convenience fee waiver left on the plan, beside Refresh
+  // Convenience fee waiver left on the plan, at the right of the header
   const feeFreeSummary = (className: string) => (
     <div
-      className={`${className} items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 dark:border-emerald-500/30 dark:bg-emerald-500/10`}
+      className={`${className} items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 dark:border-slate-700 dark:bg-slate-900`}
     >
       <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
       <div className="min-w-0 leading-tight">
-        <p className="text-sm font-semibold text-emerald-900 tabular-nums dark:text-emerald-200">
+        <p className="text-sm font-semibold text-slate-900 tabular-nums dark:text-white">
           {freeLeft} of {freeChallanUsage.limit} fee-free challans left
         </p>
-        <p className="text-xs text-emerald-800/80 dark:text-emerald-300/80">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Convenience fee waived · saves {formatINR(convenienceFee)} each
         </p>
       </div>
@@ -142,13 +142,13 @@ function ChallansContent({
       )}
 
       <div className={isReviewing ? 'md:hidden' : ''}>
-        {/* Title with Refresh on the right; sync details below */}
+        {/* Title with Refresh beside it, fee-free summary on the right; sync details below */}
         <header>
           <div className="flex items-center justify-between gap-4">
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              Challans
-            </h1>
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="flex min-w-0 items-center gap-4">
+              <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                Challans
+              </h1>
               <button
                 type="button"
                 onClick={onRefresh}
@@ -158,8 +158,8 @@ function ChallansContent({
                 <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                 {isRefreshing ? 'Checking…' : 'Refresh'}
               </button>
-              {feeFreeSummary('hidden sm:flex')}
             </div>
+            {feeFreeSummary('hidden sm:flex')}
           </div>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             For{' '}
