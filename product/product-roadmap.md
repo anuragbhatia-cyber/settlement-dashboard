@@ -15,7 +15,7 @@ Discover online and court challans across Pending, Submitted and Paid tabs, sele
 PUCC and insurance expiry reminders with their status, plus a newest-first list of every ticket raised from the portal or by phone.
 
 ### 5. My Plan
-Everything the policyholder's plan includes: term and validity, each service with its limits and live usage, what is not covered, policy and vehicle details, and a policy download.
+Everything the policyholder's plan includes: term and validity, each service with its limits and live usage, policy and vehicle details, and a policy download.
 
 ### 6. Transactions
 Every credit and debit on the account: challan payments, refunds and cashback, plus plan credits added and used, with a summary, remaining plan credits and a detail page for each transaction.

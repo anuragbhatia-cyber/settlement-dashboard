@@ -23,7 +23,6 @@ export default function MyPlanPreview() {
       insurer={data.insurer}
       subscriptions={data.subscriptions as MyPlanProps['subscriptions']}
       user={data.user}
-      notCovered={data.notCovered}
       today={data.today}
       onOpenService={(id) => {
         console.log('Open service:', id)

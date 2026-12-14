@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowLeftRight, ArrowRight, Download, Info, PhoneCall, ShieldCheck, X } from 'lucide-react'
+import { ArrowLeftRight, ArrowRight, Download, Info, PhoneCall, ShieldCheck } from 'lucide-react'
 import type { BucketId, Entitlement, MyPlanProps, PlanBucket } from '@/../product/sections/my-plan/types'
 import { PlanSwitcher } from './PlanSwitcher'
 import legalArt from '../assets/service-legal.png'
@@ -55,7 +55,6 @@ function MyPlanContent({
   subscriptions,
   initialSubscriptionId,
   user,
-  notCovered,
   today = todayIso(),
   onOpenService,
   onDownloadPolicy,
@@ -177,26 +176,6 @@ function MyPlanContent({
             </div>
           )}
 
-          <section aria-labelledby="not-covered" className="mt-8">
-            <h2 id="not-covered" className="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">
-              Not covered
-            </h2>
-            <ul
-              className={`mt-4 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900 ${shadow}`}
-            >
-              {notCovered.map((n) => (
-                <li key={n.item} className="flex gap-3 px-5 py-4">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                    <X className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-slate-900 dark:text-white">{n.item}</span>
-                    <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">{n.instead}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
         </div>
 
         {/* Details and help */}

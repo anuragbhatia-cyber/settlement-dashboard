@@ -3,7 +3,6 @@
     "models": {
       "insurer": "The partner insurance company that bundles LOTS247 assistance into the motor policy.",
       "user": "The signed-in policyholder.",
-      "notCovered": "Things the plan does not include, and where the user should go for them.",
       "subscriptions": "Each Roadcare plan the user holds: the Plan (name, price, term, waiting periods, assistance number and service buckets with usage), the Policy that entitles it and the one Vehicle it covers. My plan shows one at a time and lets the user switch."
     },
     "relationships": [
@@ -292,19 +291,5 @@
   "user": {
     "name": "Rohan Mehta",
     "mobile": "98765 43210"
-  },
-  "notCovered": [
-    {
-      "item": "Challan amounts and government fees",
-      "instead": "These are paid by you; we handle the process."
-    },
-    {
-      "item": "On-the-spot legal work beyond the FIR service",
-      "instead": "Available at member rates when you need it."
-    },
-    {
-      "item": "Policy purchase, renewal or insurance claims",
-      "instead": "Contact ICICI Lombard directly."
-    }
-  ]
+  }
 }

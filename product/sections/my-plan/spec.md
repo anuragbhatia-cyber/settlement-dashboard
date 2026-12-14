@@ -9,7 +9,6 @@ My Plan explains everything the policyholder's assistance plan includes. It show
 - User sees the plan name, insurer, status and how many days of cover remain
 - User reviews each included service, its entitlements and remaining limits (on-site visits, fee-waiver challans)
 - User taps a service's action to go to that service (Legal & RTO help, Challans, Reminders)
-- User checks what is not covered and where to go for it
 - User downloads the policy document
 - User calls the 24x7 assistance number from the help card
 
@@ -20,7 +19,6 @@ My Plan explains everything the policyholder's assistance plan includes. It show
 - Buckets not in the plan are listed in a muted "Not in your plan" group
 - Entitlements follow the Roadcare Max plan: Legal (on-call support unlimited; on-the-spot lawyer consultation 2 a year; FIR filing service 1 a year, fixed scope), Traffic challans (view unlimited; real-time alerts; resolve online challans 6 a year; resolve court / Lok Adalat challans 2 a year), Documents and RTO (priority RTO assistance; doorstep paperwork), PUC and insurance (renewal notifications)
 - "Plan terms" card in the side column: price (₹2,498 a year, per vehicle, incl. GST), term options (1 year or 3 years at ₹4,980), waiting periods (helpline and challans from day one; on-the-spot visits after 7 days; FIR filing after 30 days) and a note that included services reset each plan year and don't carry forward
-- "Not covered" list with where to go instead (challan amounts and government fees; on-the-spot legal work beyond the FIR service, at member rates; policy purchase, renewal or claims)
 - Policy and vehicle details: policy number, insurer, policy holder mobile, verification status, vehicle number, make and model
 - Help card with the 24x7 number (tel: link) and a "Download policy" button (disabled while the policy is being verified)
 - Responsive: two columns on desktop (services left, details and help right); stacked on phones

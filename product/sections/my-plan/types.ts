@@ -76,12 +76,6 @@ export interface User {
   mobile: string
 }
 
-export interface NotCoveredItem {
-  item: string
-  /** Where to go instead */
-  instead: string
-}
-
 /** One plan the user holds, with the policy and vehicle that belong to it */
 export interface Subscription {
   id: string
@@ -103,7 +97,6 @@ export interface MyPlanProps {
   /** Which subscription to show first; defaults to the first */
   initialSubscriptionId?: string
   user: User
-  notCovered: NotCoveredItem[]
   /** Date used for days left (ISO); defaults to the current date */
   today?: string
   /** Called with the bucket whose service the user wants to open */
