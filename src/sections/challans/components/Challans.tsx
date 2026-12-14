@@ -142,13 +142,13 @@ function ChallansContent({
       )}
 
       <div className={isReviewing ? 'md:hidden' : ''}>
-        {/* Title with Refresh beside it, fee-free summary on the right; sync details below */}
+        {/* Title on the left; Refresh and the fee-free summary on the right; sync details below */}
         <header>
           <div className="flex items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-4">
-              <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-                Challans
-              </h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+              Challans
+            </h1>
+            <div className="flex shrink-0 items-center gap-3">
               <button
                 type="button"
                 onClick={onRefresh}
@@ -158,8 +158,8 @@ function ChallansContent({
                 <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
                 {isRefreshing ? 'Checking…' : 'Refresh'}
               </button>
+              {feeFreeSummary('hidden sm:flex')}
             </div>
-            {feeFreeSummary('hidden sm:flex')}
           </div>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             For{' '}
