@@ -15,7 +15,7 @@ interface AddPlanDialogProps {
   /** Called with the normalised vehicle number, the chosen insurer and the uploaded policy document */
   onSubmit: (details: { registrationNo: string; insurerName: string; insuranceDocument: File }) => void
   onClose: () => void
-  /** Keeps the dialog open (no close button, Not now, Escape or backdrop) until the plan details are sent */
+  /** Until the plan details are sent, only the close button dismisses it (no Not now, Escape or backdrop) */
   required?: boolean
 }
 
@@ -117,16 +117,15 @@ export function AddPlanDialog({ insuranceProviders, onSubmit, onClose, required 
           <h2 id="add-plan-heading" className="min-w-0 flex-1 text-lg font-semibold text-slate-900">
             {titles[step]}
           </h2>
-          {closable && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          )}
+          {/* Always shown; a required dialog still ignores Escape and the backdrop, and the Home banner reopens it */}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
 
         {/* Progress across the three questions */}
@@ -312,15 +311,11 @@ export function AddPlanDialog({ insuranceProviders, onSubmit, onClose, required 
           <div className="px-5">
             <div className="flex flex-col items-center rounded-2xl bg-emerald-50 px-4 py-6 text-center">
               <CircleCheck className="h-8 w-8 text-emerald-600" />
-              <p className="mt-2 text-sm font-medium text-emerald-900">Details sent to {insurer}</p>
+              <p className="mt-2 text-sm font-medium text-emerald-900">Your plan details saved</p>
               <div className="mt-4">
                 <NumberPlate registrationNo={registrationNo} />
               </div>
             </div>
-            <p className="mt-3 text-sm text-slate-600">
-              We&apos;ll match your vehicle with {insurer}&apos;s records and link your plan. You&apos;ll get an SMS
-              once it&apos;s ready.
-            </p>
             <button
               type="button"
               onClick={onClose}
