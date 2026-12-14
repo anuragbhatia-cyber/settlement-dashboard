@@ -137,65 +137,66 @@ function ProfileContent({
 
       <div className="mt-6 space-y-6">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-          {/* One policy card per vehicle; with several, the title names the vehicle */}
-          {subscriptions.map((s) => (
-            <Section
-              key={s.id}
-              title={subscriptions.length > 1 ? `Your policy · ${s.vehicle.registrationNo}` : 'Your policy'}
-            >
-              <Row icon={ShieldCheck} label="Plan" value={s.plan.name} />
+          {/* One "Your plans" heading, then a card per plan stacked in the left column */}
+          <section>
+            <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Your plans</h2>
+            <div className="grid gap-3">
+              {subscriptions.map((s) => (
+                <div key={s.id} className={`${cardClass} overflow-hidden`}>
+                  {/* Plan name over the vehicle number, with View my plan on the right */}
+                  <LinkRow
+                    icon={Car}
+                    label={s.plan.name}
+                    sub={s.vehicle.registrationNo}
+                    onClick={() => onOpenPlan?.(s.id)}
+                    action={{ label: 'View my plan', icon: ShieldCheck }}
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Account and Help stacked in the right column */}
+          <div className="grid gap-6">
+            <Section title="Account">
+              <Row icon={UserRound} label="Name" value={user.name} />
               <Row
-                icon={FileText}
-                label="Policy number"
-                value={<span className="tabular-nums">{s.policy.policyNumber}</span>}
+                icon={Smartphone}
+                label="Mobile number"
+                value={<span className="tabular-nums">+91 {user.mobile}</span>}
               />
-              <Row
-                icon={Car}
-                label="Vehicle"
-                value={<span className="tabular-nums">{s.vehicle.registrationNo}</span>}
+              <LinkRow
+                icon={ReceiptIndianRupee}
+                label="Transactions"
+                sub="Payments, refunds and plan credits"
+                onClick={onOpenTransactions}
               />
-              <LinkRow icon={ShieldCheck} label="View my plan" onClick={() => onOpenPlan?.(s.id)} />
+              {/* Web only: log out sits inside Account; mobile keeps the full-width button at the bottom */}
+              <button
+                type="button"
+                onClick={onLogout}
+                className="hidden w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-red-50 sm:px-5 lg:flex"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                  <LogOut className="h-[18px] w-[18px]" />
+                </span>
+                <span className="text-sm font-semibold text-red-600">Log out</span>
+              </button>
             </Section>
-          ))}
-
-          <Section title="Account">
-            <Row icon={UserRound} label="Name" value={user.name} />
-            <Row
-              icon={Smartphone}
-              label="Mobile number"
-              value={<span className="tabular-nums">+91 {user.mobile}</span>}
-            />
-            <LinkRow
-              icon={ReceiptIndianRupee}
-              label="Transactions"
-              sub="Payments, refunds and plan credits"
-              onClick={onOpenTransactions}
-            />
-            {/* Web only: log out sits inside Account; mobile keeps the full-width button at the bottom */}
-            <button
-              type="button"
-              onClick={onLogout}
-              className="hidden w-full items-center gap-3.5 px-4 py-3.5 text-left transition-colors hover:bg-red-50 sm:px-5 lg:flex"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600">
-                <LogOut className="h-[18px] w-[18px]" />
-              </span>
-              <span className="text-sm font-semibold text-red-600">Log out</span>
-            </button>
-          </Section>
-
-          <Section title="Help">
-            <LinkRow
-              icon={PhoneCall}
-              label="Call 24x7 assistance"
-              sub={assistNumber}
-              href={tel}
-              onClick={onCallNow}
-              action={{ label: 'Click to call', icon: PhoneCall }}
-            />
-            {termsUrl && <LinkRow icon={FileText} label="Terms of use" href={termsUrl} />}
-            {privacyUrl && <LinkRow icon={FileText} label="Privacy policy" href={privacyUrl} />}
-          </Section>
+  
+            <Section title="Help">
+              <LinkRow
+                icon={PhoneCall}
+                label="Call 24x7 assistance"
+                sub={assistNumber}
+                href={tel}
+                onClick={onCallNow}
+                action={{ label: 'Click to call', icon: PhoneCall }}
+              />
+              {termsUrl && <LinkRow icon={FileText} label="Terms of use" href={termsUrl} />}
+              {privacyUrl && <LinkRow icon={FileText} label="Privacy policy" href={privacyUrl} />}
+            </Section>
+          </div>
         </div>
 
         <button

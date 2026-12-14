@@ -5,7 +5,7 @@ My Plan explains everything the policyholder's assistance plan includes. It show
 
 ## User Flows
 - User opens My plan from "View my plan" on the Profile page or from "View plan details" on Home
-- User taps their avatar in the header to open Profile: identity (initials, name, mobile, policy verification chip), one "Your policy" card per vehicle (titled "Your policy · <plate>" when there are several) with Plan, Policy number, Vehicle and "View my plan" (opens My plan for that vehicle), Account (name, mobile, Transactions), Help (call 24x7 assistance, Terms, Privacy) and a Log out button
+- User taps their avatar in the header to open Profile: identity (initials, name, mobile, policy verification chip), a "Your plans" heading with one card per plan below it, each a single row (car icon, plan name over the vehicle number, and a green "View my plan" button that opens My plan for that vehicle), stacked one below the other in the left column on desktop with Account and Help stacked on the right, Account (name, mobile, Transactions), Help (call 24x7 assistance, Terms, Privacy) and a Log out button
 - User sees the plan name, insurer, status and how many days of cover remain
 - User reviews each included service, its entitlements and remaining limits (on-site visits, fee-free challans)
 - User taps a service's action to go to that service (Legal & RTO help, Challans, Reminders)
