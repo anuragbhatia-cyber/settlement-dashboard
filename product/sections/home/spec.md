@@ -7,7 +7,7 @@ Home is the policyholder's landing page after login, built around act → attend
 - User with more than one plan taps "Switch" on the cover card, picks another plan, and Home shows that plan's vehicle, benefits and alerts
 - User in trouble taps "Call a lawyer now" on Home and the phone dialler opens the 24x7 assistance number
 - User sees an expiring PUC or insurance in "Needs your attention" and taps it to open Reminders
-- User sees pending challans with their total amount and fee-free count, and taps Review to open Challans
+- User sees pending challans with their total amount and fee-free count, and taps Check and pay to open Challans
 - User taps a benefit stat (On-site lawyer visits, Convenience fee waiver challans) to open its page
 - User taps a service card (Legal assistance, Traffic challans, Documents and RTO, PUC and insurance) to open that service
 - User with provisional access sees a "Policy under verification" banner and can still use every benefit

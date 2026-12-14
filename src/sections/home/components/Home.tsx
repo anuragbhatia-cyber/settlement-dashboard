@@ -86,7 +86,7 @@ function HomeContent({
         freeLeft > 0
           ? `Pay online with the ${formatINR(plan.convenienceFee)} convenience fee waived on ${freeLeft}`
           : 'Review and pay online challans',
-      actionLabel: 'Review',
+      actionLabel: 'Check and pay',
       onAction: onOpenChallans,
     })
   }
