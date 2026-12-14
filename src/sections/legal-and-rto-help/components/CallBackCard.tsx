@@ -16,7 +16,6 @@ interface CallBackCardProps {
   incidentStates: IncidentState[]
   authorities: string[]
   registrationNo: string
-  mobile: string
   confirmation?: Ticket | null
   onRequestCallBack?: (request: CallBackRequest) => void
   onViewTickets?: () => void
@@ -28,7 +27,6 @@ export function CallBackCard({
   incidentStates,
   authorities,
   registrationNo,
-  mobile,
   confirmation,
   onRequestCallBack,
   onViewTickets,
@@ -124,7 +122,6 @@ export function CallBackCard({
           authorities={authorities}
           caseTypeId={selected}
           registrationNo={registrationNo}
-          mobile={mobile}
           onCancel={() => setFormOpen(false)}
           onSubmit={(request) => {
             setFormOpen(false)

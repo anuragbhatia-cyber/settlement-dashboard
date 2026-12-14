@@ -15,7 +15,6 @@ interface CallBackFormSheetProps {
   /** Prefills */
   caseTypeId: CaseTypeId
   registrationNo: string
-  mobile: string
   onSubmit?: (request: CallBackRequest) => void
   onCancel?: () => void
 }
@@ -27,7 +26,6 @@ export function CallBackFormSheet({
   authorities,
   caseTypeId,
   registrationNo,
-  mobile,
   onSubmit,
   onCancel,
 }: CallBackFormSheetProps) {
@@ -37,11 +35,6 @@ export function CallBackFormSheet({
     state: '',
     city: '',
     authority: '',
-    roadName: '',
-    pinCode: '',
-    area: '',
-    reporterName: '',
-    reporterPhone: mobile.replace(/\D/g, ''),
     caseDetail: '',
   })
   const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({})
@@ -64,9 +57,6 @@ export function CallBackFormSheet({
     if (!form.caseTypeId) next.caseTypeId = 'Choose a case type.'
     if (!form.state) next.state = 'Choose a state.'
     if (!form.city) next.city = 'Choose a city.'
-    if (form.pinCode && !/^\d{6}$/.test(form.pinCode)) next.pinCode = 'Enter a 6-digit PIN code.'
-    if (!form.reporterName.trim()) next.reporterName = 'Enter the reporter’s name.'
-    if (!/^\d{10}$/.test(form.reporterPhone)) next.reporterPhone = 'Enter a 10-digit mobile number.'
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -77,11 +67,6 @@ export function CallBackFormSheet({
       state: form.state,
       city: form.city,
       authority: optional(form.authority),
-      roadName: optional(form.roadName),
-      pinCode: optional(form.pinCode),
-      area: optional(form.area),
-      reporterName: form.reporterName.trim(),
-      reporterPhone: form.reporterPhone,
       caseDetail: optional(form.caseDetail),
     })
   }
@@ -157,65 +142,6 @@ export function CallBackFormSheet({
           />
         </Field>
       </div>
-
-      <Field label="Road name" htmlFor="cb-road">
-        <input
-          id="cb-road"
-          value={form.roadName}
-          onChange={(e) => set('roadName')(e.target.value)}
-          placeholder="Enter road name"
-          className={inputClass}
-        />
-      </Field>
-      <Field label="PIN code" htmlFor="cb-pin" error={errors.pinCode}>
-        <input
-          id="cb-pin"
-          inputMode="numeric"
-          maxLength={6}
-          value={form.pinCode}
-          onChange={(e) => set('pinCode')(e.target.value.replace(/\D/g, ''))}
-          placeholder="Enter PIN code"
-          aria-invalid={!!errors.pinCode}
-          className={`${inputClass} tabular-nums`}
-        />
-      </Field>
-
-      <div className="sm:col-span-2">
-        <Field label="Incident area" htmlFor="cb-area">
-          <input
-            id="cb-area"
-            value={form.area}
-            onChange={(e) => set('area')(e.target.value)}
-            placeholder="Enter incident area"
-            className={inputClass}
-          />
-        </Field>
-      </div>
-
-      <Field label="Reporter name" htmlFor="cb-name" error={errors.reporterName}>
-        <input
-          id="cb-name"
-          autoComplete="name"
-          value={form.reporterName}
-          onChange={(e) => set('reporterName')(e.target.value)}
-          placeholder="Enter reporter name"
-          aria-invalid={!!errors.reporterName}
-          className={inputClass}
-        />
-      </Field>
-      <Field label="Reporter phone" htmlFor="cb-phone" error={errors.reporterPhone}>
-        <input
-          id="cb-phone"
-          inputMode="numeric"
-          autoComplete="tel-national"
-          maxLength={10}
-          value={form.reporterPhone}
-          onChange={(e) => set('reporterPhone')(e.target.value.replace(/\D/g, ''))}
-          placeholder="Enter phone number"
-          aria-invalid={!!errors.reporterPhone}
-          className={`${inputClass} tabular-nums`}
-        />
-      </Field>
 
       <div className="sm:col-span-2">
         <Field label="Case detail" htmlFor="cb-detail">

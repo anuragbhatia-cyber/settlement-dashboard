@@ -149,7 +149,6 @@ function LegalAndRtoHelpContent({
                 incidentStates={incidentStates}
                 authorities={authorities}
                 registrationNo={vehicle.registrationNo}
-                mobile={user.mobile}
                 confirmation={callBackConfirmation}
                 onRequestCallBack={onRequestCallBack}
                 onViewTickets={onViewTickets}

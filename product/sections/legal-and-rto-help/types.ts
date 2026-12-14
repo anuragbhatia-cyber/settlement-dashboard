@@ -57,11 +57,6 @@ export interface CallBackRequest {
   state: string
   city: string
   authority?: string
-  roadName?: string
-  pinCode?: string
-  area?: string
-  reporterName: string
-  reporterPhone: string
   caseDetail?: string
 }
 
