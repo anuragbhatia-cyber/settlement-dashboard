@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Clock3, Scale, Sparkles } from 'lucide-react'
+import { Clock3, Plus, Scale, SearchX, Sparkles } from 'lucide-react'
 import type { BucketId, HomeProps } from '@/../product/sections/home/types'
 import { EmergencyCard } from './EmergencyCard'
 import { AttentionList } from './AttentionList'
@@ -135,6 +135,27 @@ function HomeContent({
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
         <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
+          {!hasPlan && (
+            // No plan linked: floats below the header while the page scrolls, and opens the add-plan dialog
+            <div
+              role="status"
+              className="sticky top-[4.5rem] z-20 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3 shadow-sm sm:p-4 lg:top-20"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <SearchX className="h-5 w-5" />
+              </span>
+              <p className="min-w-0 flex-1 text-sm text-amber-900">No LOTS247 plan is linked to your mobile number yet.</p>
+              <button
+                type="button"
+                onClick={() => setAddPlanOpen(true)}
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+              >
+                <Plus className="h-4 w-4" />
+                Add Plan
+              </button>
+            </div>
+          )}
+
           <QuickLinks links={quickLinks} />
 
           {has('A') && <EmergencyCard assistNumber={plan.assistNumber} onCallNow={onCallNow} />}
