@@ -2,19 +2,19 @@ import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   BadgeCheck,
-  Car,
   ChevronRight,
   Clock3,
   FileText,
   LogOut,
   PhoneCall,
   ReceiptIndianRupee,
-  ShieldCheck,
   Smartphone,
   UserRound,
 } from 'lucide-react'
 import type { ProfileProps } from '@/../product/sections/my-plan/types'
 import { ProfileSkeleton } from './Skeleton'
+import { formatDate, toneFor } from './planTone'
+import coverHero from '../assets/cover-hero.webp'
 
 // Typography: Poppins (heading and body) is applied by the app shell.
 
@@ -141,18 +141,38 @@ function ProfileContent({
           <section>
             <h2 className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Your plans</h2>
             <div className="grid gap-3">
-              {subscriptions.map((s) => (
-                <div key={s.id} className={`${cardClass} overflow-hidden`}>
-                  {/* Plan name over the vehicle number, with View my plan on the right */}
-                  <LinkRow
-                    icon={Car}
-                    label={s.plan.name}
-                    sub={s.vehicle.registrationNo}
-                    onClick={() => onOpenPlan?.(s.id)}
-                    action={{ label: 'View my plan', icon: ShieldCheck }}
-                  />
-                </div>
-              ))}
+              {subscriptions.map((s) => {
+                const tone = toneFor(s.plan.name)
+                return (
+                  // Same look as Home's cover card: road photo under a plan-coloured overlay
+                  <div key={s.id} className="relative overflow-hidden rounded-2xl bg-slate-900 px-4 py-4 text-white sm:px-5">
+                    <img src={coverHero} alt="" className="absolute inset-0 h-full w-full object-cover object-[75%_80%]" />
+                    <div className={`absolute inset-0 bg-gradient-to-r ${tone.overlay}`} aria-hidden />
+                    <div className="relative flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className={`text-[11px] font-medium tracking-[0.14em] uppercase tabular-nums ${tone.label}`}>
+                          {s.vehicle.registrationNo}
+                        </p>
+                        <h3 className="mt-0.5 truncate text-lg leading-tight font-semibold">{s.plan.name}</h3>
+                        <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${s.policy.status === 'active' ? tone.dot : 'bg-white/50'}`}
+                          />
+                          {s.policy.status === 'active' ? 'Active' : 'Expired'} · Valid till {formatDate(s.policy.endDate)}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onOpenPlan?.(s.id)}
+                        className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold shadow-sm transition-colors ${tone.button}`}
+                      >
+                        View my plan
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </section>
 
