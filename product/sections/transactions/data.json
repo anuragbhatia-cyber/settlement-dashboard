@@ -8,7 +8,7 @@
     },
     "relationships": [
       "A challan payment covers one or more Challans and creates one Ticket",
-      "A payment that waives the convenience fee also records a fee-free challan used",
+      "A payment that waives the convenience fee also records a fee-waiver challan used",
       "A failed payment points to its refund, and the refund points back",
       "An on-site lawyer visit uses one on-site credit and points to its Ticket"
     ]
@@ -89,7 +89,7 @@
       "direction": "debit",
       "kind": "benefitUsed",
       "status": "success",
-      "title": "Fee-free challan used",
+      "title": "Fee-waiver challan used",
       "detail": "Convenience fee waived on TXN-79264",
       "createdAt": "2026-10-28T18:05:00+05:30",
       "benefit": { "kind": "freeChallan", "count": 1, "worth": 200 },
@@ -136,7 +136,7 @@
       "direction": "credit",
       "kind": "benefitAdded",
       "status": "success",
-      "title": "Fee-free challans added",
+      "title": "Fee-waiver challans added",
       "detail": "Roadcare Max started for 2026-27",
       "createdAt": "2026-09-15T00:05:00+05:30",
       "benefit": { "kind": "freeChallan", "count": 6, "worth": 1200 },

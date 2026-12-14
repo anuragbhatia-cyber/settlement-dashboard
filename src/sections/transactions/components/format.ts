@@ -37,11 +37,11 @@ export function rupees(amount: number) {
 }
 
 const benefitNames: Record<BenefitKind, [string, string]> = {
-  freeChallan: ['fee-free challan', 'fee-free challans'],
+  freeChallan: ['fee-waiver challan', 'fee-waiver challans'],
   onsite: ['on-site visit', 'on-site visits'],
 }
 
-/** "+₹250", "−₹1,500", "+6 fee-free challans", "−1 on-site visit" */
+/** "+₹250", "−₹1,500", "+6 fee-waiver challans", "−1 on-site visit" */
 export function amountLabel(t: Transaction) {
   const sign = t.direction === 'credit' ? '+' : '−'
   if (t.benefit) {

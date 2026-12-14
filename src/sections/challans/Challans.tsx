@@ -32,7 +32,7 @@ export default function ChallansPreview() {
       }}
       onPay={(ids, couponCode) => {
         console.log('Pay challans:', ids, couponCode)
-        // Simulate the backend: move to Submitted, use up fee-free challans, create a ticket
+        // Simulate the backend: move to Submitted, use up fee-waiver challans, create a ticket
         const paid = challans.filter((c) => ids.includes(c.id))
         const freeLeft = Math.max(data.freeChallanUsage.limit - freeUsed, 0)
         const waivedCount = Math.min(paid.length, freeLeft)

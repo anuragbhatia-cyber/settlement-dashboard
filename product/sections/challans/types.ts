@@ -76,7 +76,7 @@ export interface ChallansProps {
   lastSyncedAt: string
   /** Convenience fee per challan, in rupees */
   convenienceFee: number
-  /** Fee-free challans used and allowed under the plan */
+  /** Fee-waiver challans used and allowed under the plan */
   freeChallanUsage: EntitlementUsage
   /** Shows a spinner on Refresh while challans are re-checked */
   isRefreshing?: boolean

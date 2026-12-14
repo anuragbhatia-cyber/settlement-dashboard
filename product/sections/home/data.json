@@ -3,7 +3,7 @@
     "models": {
       "insurer": "The partner insurance company that bundles LOTS247 assistance into its motor policies. Its name and logo co-brand the dashboard.",
       "user": "The policyholder signed in with their mobile number. Their match state shows whether they were found in the insurer feed, added their vehicle themselves, or have provisional access.",
-      "subscriptions": "Each Roadcare plan the user holds: the Plan (which service buckets and limits), the Policy that entitles it, the one Vehicle it covers, EntitlementUsage (on-site visits, fee-free challans used this period) and a Summary of live counts. Home shows one subscription at a time and lets the user switch."
+      "subscriptions": "Each Roadcare plan the user holds: the Plan (which service buckets and limits), the Policy that entitles it, the one Vehicle it covers, EntitlementUsage (on-site visits, fee-waiver challans used this period) and a Summary of live counts. Home shows one subscription at a time and lets the user switch."
     },
     "relationships": [
       "The Insurer offers each Plan and issued each Policy",

@@ -3,13 +3,13 @@
     "models": {
       "vehicle": "The vehicle the policy covers. Challans are found against its registration number.",
       "challans": "Traffic fines found against the vehicle. Online and court challans can both be paid here. Each moves from Pending to Submitted (in progress) to Paid.",
-      "freeChallanUsage": "How many of the plan's fee-free challans have been used this policy year. The convenience fee is waived on the remaining ones.",
+      "freeChallanUsage": "How many of the plan's fee-waiver challans have been used this policy year. The convenience fee is waived on the remaining ones.",
       "paymentResult": "What the user sees after paying: the ticket created for the payment, the challans submitted and the amount paid.",
       "coupons": "Offers the user can apply when paying challans. A coupon is made of one or more savings (a road safety pledge reward, LOTS247 member savings, or a flat discount) and may need a minimum challan amount."
     },
     "relationships": [
       "Each Challan belongs to the Vehicle",
-      "Paying for Challans uses up fee-free challans from the plan's allowance",
+      "Paying for Challans uses up fee-waiver challans from the plan's allowance",
       "A payment creates one Ticket that lists the Challans it covers",
       "Court Challans are paid the same way as online ones",
       "One Coupon can be applied to a payment; its savings come off the grand total"

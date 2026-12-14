@@ -61,7 +61,7 @@ export function couponBlocker(coupon: Coupon, challanAmount: number) {
     : null
 }
 
-/** Fee is charged per challan; the plan waives it on as many as are still fee-free */
+/** Fee is charged per challan; the plan waives it on as many as still have a fee waiver */
 export function computeBreakdown(
   selected: Challan[],
   convenienceFee: number,

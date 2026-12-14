@@ -19,7 +19,7 @@ export type TransactionKind =
   | 'cashback'
   /** Plan credits added, e.g. when the plan starts */
   | 'benefitAdded'
-  /** A plan credit used, e.g. a fee-free challan or an on-site visit */
+  /** A plan credit used, e.g. a fee-waiver challan or an on-site visit */
   | 'benefitUsed'
 
 export type TransactionStatus = 'success' | 'pending' | 'failed'

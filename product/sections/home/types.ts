@@ -125,7 +125,7 @@ export interface HomeProps {
   onCallNow?: () => void
   /** Called from Request a call back, the on-site visits stat or the Legal assistance card (bucket A) */
   onOpenLegalHelp?: () => void
-  /** Called from the Pending challans and Fee-free challans tiles or the Traffic challans card (bucket B) */
+  /** Called from the Pending challans and Fee-waiver challans tiles or the Traffic challans card (bucket B) */
   onOpenChallans?: () => void
   /** Called from the Documents and RTO card (bucket C) */
   onOpenRtoHelp?: () => void

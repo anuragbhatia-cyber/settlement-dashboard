@@ -79,7 +79,7 @@ export function PaymentLines({ breakdown, convenienceFee }: { breakdown: Payment
 
 /**
  * Floating payment bar pinned to the bottom of the content area while the list scrolls:
- * selection count, fee-free challans left, total and "Pay and submit". The full breakdown is in the review sheet.
+ * selection count, fee-waiver challans left, total and "Pay and submit". The full breakdown is in the review sheet.
  */
 export function PaymentSummaryBar({ breakdown, freeLeft, freeLimit, onPay }: PaymentSummaryBarProps) {
   const none = breakdown.count === 0
@@ -98,7 +98,7 @@ export function PaymentSummaryBar({ breakdown, freeLeft, freeLimit, onPay }: Pay
                   {' '}
                   ·{' '}
                   <span className="text-emerald-700 dark:text-emerald-400">
-                    {freeLeft} of {freeLimit} fee-free left
+                    {freeLeft} of {freeLimit} fee-waivers left
                   </span>
                 </span>
               </span>

@@ -62,7 +62,7 @@ function ChallansContent({
       <BadgeCheck className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
       <div className="min-w-0 leading-tight">
         <p className="text-sm font-semibold text-slate-900 tabular-nums dark:text-white">
-          {freeLeft} of {freeChallanUsage.limit} fee-free challans left
+          {freeLeft} of {freeChallanUsage.limit} fee-waiver challans left
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Convenience fee waived · saves {formatINR(convenienceFee)} each
@@ -142,7 +142,7 @@ function ChallansContent({
       )}
 
       <div className={isReviewing ? 'md:hidden' : ''}>
-        {/* Title on the left; Refresh and the fee-free summary on the right; sync details below */}
+        {/* Title on the left; Refresh and the fee-waiver summary on the right; sync details below */}
         <header>
           <div className="flex items-center justify-between gap-4">
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">

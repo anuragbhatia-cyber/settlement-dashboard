@@ -108,7 +108,7 @@ function HomeContent({
 
   // Shortcuts to each service in the plan
   const quickLinks: QuickLink[] = [
-    ...(has('A') ? [{ id: 'legal', label: 'Get Legal Support', image: legalArt, onClick: onOpenLegalHelp }] : []),
+    ...(has('A') ? [{ id: 'legal', label: 'Legal Support', image: legalArt, onClick: onOpenLegalHelp }] : []),
     ...(has('B') ? [{ id: 'challans', label: 'Check challans', image: challansArt, onClick: onOpenChallans }] : []),
     ...(has('C') ? [{ id: 'rto', label: 'RTO Support', image: rtoArt, onClick: onOpenRtoHelp }] : []),
     ...(has('D') ? [{ id: 'reminders', label: 'Compliance Reminder', image: remindersArt, onClick: onOpenReminders }] : []),

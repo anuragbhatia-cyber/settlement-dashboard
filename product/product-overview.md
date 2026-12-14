@@ -6,13 +6,13 @@ No driver should face the law alone. LOTS247 Insurance Assistance is a co-brande
 ## Problems & Solutions
 
 ### Problem 1: Policyholders don't know what they're entitled to
-After login, the dashboard shows the plan, the vehicle and remaining entitlements (on-site visits, fee-free challans), limited to the services the plan includes.
+After login, the dashboard shows the plan, the vehicle and remaining entitlements (on-site visits, fee-waiver challans), limited to the services the plan includes.
 
 ### Problem 2: Benefits are hard to use and only reachable by phone
 Each benefit is one tap away: call a lawyer now, request a call-back by case type, ask for RTO guidance, or pay challans. Every request becomes a ticket.
 
 ### Problem 3: Pending challans pile up
-The dashboard finds online and court challans and lists them by status. Online challans can be paid in the portal, with the convenience fee waived for the plan's fee-free allowance.
+The dashboard finds online and court challans and lists them by status. Online challans can be paid in the portal, with the convenience fee waived for the plan's fee-waiver allowance.
 
 ### Problem 4: PUC and insurance expire without warning
 Expiry dates come from the vehicle's RC data, and the user gets reminders before each one.
