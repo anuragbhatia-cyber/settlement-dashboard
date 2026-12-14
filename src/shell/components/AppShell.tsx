@@ -22,7 +22,7 @@ export interface AppShellProps {
   unreadNotifications?: number
   /** Called from the bell in the header */
   onOpenNotifications?: () => void
-  /** LOTS247 assist line; shows "Call a lawyer now" beside the bell, which dials it */
+  /** LOTS247 assist line; shows "Call a lawyer now" before the bell, which dials it */
   assistNumber?: string
   /** Called when the user taps "Call a lawyer now"; the button also opens the dialler via a tel: link */
   onCallLawyer?: () => void
@@ -114,6 +114,17 @@ export function AppShell({
           {/* On md+ the logo lives in the sidebar */}
           <Lots247Logo className="shrink-0 md:hidden" />
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            {assistNumber && (
+              <a
+                href={`tel:${assistNumber.replace(/[^\d+]/g, '')}`}
+                onClick={onCallLawyer}
+                aria-label="Call a lawyer now"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-700 px-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 sm:px-4"
+              >
+                <Phone className="h-[18px] w-[18px]" />
+                <span className="hidden sm:inline">Call a lawyer now</span>
+              </a>
+            )}
             <button
               type="button"
               onClick={onOpenNotifications}
@@ -128,17 +139,6 @@ export function AppShell({
                 />
               )}
             </button>
-            {assistNumber && (
-              <a
-                href={`tel:${assistNumber.replace(/[^\d+]/g, '')}`}
-                onClick={onCallLawyer}
-                aria-label="Call a lawyer now"
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-emerald-700 px-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 sm:px-4"
-              >
-                <Phone className="h-[18px] w-[18px]" />
-                <span className="hidden sm:inline">Call a lawyer now</span>
-              </a>
-            )}
             {user && <UserMenu user={user} isActive={profileActive} onOpenProfile={onOpenProfile} />}
           </div>
         </header>
