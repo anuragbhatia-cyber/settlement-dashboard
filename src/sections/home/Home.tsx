@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import data from '@/../product/sections/home/data.json'
 import type { HomeProps } from '@/../product/sections/home/types'
@@ -21,8 +22,14 @@ export default function HomePreview() {
   const location = useLocation()
   // ?vehicle=none: the user signed in with a policy number and has no vehicle on file yet
   const withoutVehicle = new URLSearchParams(location.search).get('vehicle') === 'none'
+  // Vehicle numbers added on this screen, by subscription; RC details reuse the sample vehicle
+  const [addedVehicles, setAddedVehicles] = useState<Record<string, string>>({})
   const subscriptions = (data.subscriptions as HomeProps['subscriptions']).map((s) =>
-    withoutVehicle ? { ...s, vehicle: null } : s,
+    !withoutVehicle || !s.vehicle
+      ? s
+      : addedVehicles[s.id]
+        ? { ...s, vehicle: { ...s.vehicle, registrationNo: addedVehicles[s.id] } }
+        : { ...s, vehicle: null },
   )
 
   // Only navigate in the fullscreen preview; the embedded preview just logs
@@ -40,7 +47,7 @@ export default function HomePreview() {
       today="2026-12-08"
       onDownloadPolicy={() => console.log('Download policy')}
       onViewPlanDetails={() => open('plan')}
-      onAddVehicle={() => console.log('Add vehicle number')}
+      onAddVehicle={(id, registrationNo) => setAddedVehicles((prev) => ({ ...prev, [id]: registrationNo }))}
       onCallNow={() => console.log('Call now tapped')}
       onOpenLegalHelp={() => open('legal')}
       onOpenChallans={() => open('challans')}

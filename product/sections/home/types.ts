@@ -113,8 +113,8 @@ export interface HomeProps {
   onDownloadPolicy?: () => void
   /** Called from "View plan details" on the cover card */
   onViewPlanDetails?: () => void
-  /** Called from "Add vehicle number" on the cover card, shown in place of the plate when the plan has no vehicle */
-  onAddVehicle?: () => void
+  /** Called when the user adds a vehicle number from the cover card (shown in place of the plate when the plan has no vehicle), with the plan it belongs to */
+  onAddVehicle?: (subscriptionId: string, registrationNo: string) => void
   /** Called when the user taps Call now; the button also opens the dialler via a tel: link */
   onCallNow?: () => void
   /** Called from Request a call back, the on-site visits stat or the Legal assistance card (bucket A) */

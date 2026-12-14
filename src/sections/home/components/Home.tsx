@@ -8,6 +8,7 @@ import { CoverCard } from './CoverCard'
 import { BenefitStat } from './BenefitStat'
 import { QuickLinks } from './QuickLinks'
 import { PlanSwitcher } from './PlanSwitcher'
+import { AddVehicleDialog } from './AddVehicleDialog'
 import type { QuickLink } from './QuickLinks'
 import legalArt from '../assets/service-legal.png'
 import rtoArt from '../assets/service-rto.png'
@@ -40,6 +41,7 @@ function HomeContent({
   // The plan on screen; its vehicle, benefits and alerts all come from it
   const [activeId, setActiveId] = useState(initialSubscriptionId ?? subscriptions[0]?.id)
   const [switcherOpen, setSwitcherOpen] = useState(false)
+  const [addVehicleOpen, setAddVehicleOpen] = useState(false)
   const active = subscriptions.find((s) => s.id === activeId) ?? subscriptions[0]
   const { plan, policy, vehicle, entitlementUsage, summary } = active
 
@@ -176,10 +178,17 @@ function HomeContent({
             onSwitchPlan={() => setSwitcherOpen(true)}
             onDownloadPolicy={onDownloadPolicy}
             onViewPlanDetails={onViewPlanDetails}
-            onAddVehicle={onAddVehicle}
+            onAddVehicle={() => setAddVehicleOpen(true)}
           />
         </div>
       </div>
+
+      {addVehicleOpen && (
+        <AddVehicleDialog
+          onSubmit={(registrationNo) => onAddVehicle?.(active.id, registrationNo)}
+          onClose={() => setAddVehicleOpen(false)}
+        />
+      )}
 
       {switcherOpen && (
         <PlanSwitcher
