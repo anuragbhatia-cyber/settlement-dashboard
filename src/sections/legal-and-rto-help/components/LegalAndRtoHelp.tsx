@@ -51,6 +51,7 @@ function LegalAndRtoHelpContent({
   plan,
   user,
   vehicle,
+  onsiteUsage,
   caseTypes,
   incidentStates,
   authorities,
@@ -64,6 +65,8 @@ function LegalAndRtoHelpContent({
 }: LegalAndRtoHelpProps) {
   const hasLegal = plan.includedBuckets.includes('A')
   const hasRto = plan.includedBuckets.includes('C')
+  const onsiteLimit = onsiteUsage.limit || plan.onsiteLimit
+  const onsiteLeft = Math.max(onsiteLimit - onsiteUsage.used, 0)
   const [tab, setTab] = useState<Tab>(
     initialTab === 'rto' && hasRto ? 'rto' : hasLegal ? 'legal' : 'rto',
   )
@@ -80,7 +83,7 @@ function LegalAndRtoHelpContent({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-5 lg:px-6 lg:py-8">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
             {hasLegal && hasRto ? 'Legal & RTO help' : hasLegal ? 'Legal help' : 'RTO help'}
@@ -90,6 +93,26 @@ function LegalAndRtoHelpContent({
             · {vehicle.makeModel}
           </p>
         </div>
+        {/* On-site visits left this policy year, styled like the benefit card on Home */}
+        {hasLegal && (
+          <div className="flex w-full flex-col rounded-xl border border-slate-200 bg-white p-4 sm:w-72 dark:border-slate-800 dark:bg-slate-900">
+            <span className="flex items-start gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+              <Scale className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
+              On-site lawyer visits
+            </span>
+            <span className="mt-3 flex items-baseline gap-1.5">
+              <span className="text-3xl font-semibold text-slate-900 tabular-nums dark:text-white">{onsiteLeft}</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">of {onsiteLimit} left</span>
+            </span>
+            <span className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800" aria-hidden>
+              <span
+                className="block h-full rounded-full bg-teal-500"
+                style={{ width: `${onsiteLimit ? Math.round((onsiteLeft / onsiteLimit) * 100) : 0}%` }}
+              />
+            </span>
+            <span className="mt-2.5 text-xs text-slate-500 dark:text-slate-400">Resets with your policy year</span>
+          </div>
+        )}
       </header>
 
       {visibleTabs.length > 1 && (
