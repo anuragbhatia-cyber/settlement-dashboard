@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { ArrowRight, BellRing, ChevronLeft, ChevronRight } from 'lucide-react'
 import type { MyVehicleProps } from '@/../product/sections/reminders-and-tickets/types'
+import rcArt from '../assets/service-rc.png'
 import rtoArt from '../assets/service-rto.png'
 import shieldArt from '../assets/service-reminders.png'
 import indEmblem from '../assets/ind-emblem.webp'
@@ -15,9 +16,9 @@ type Tab = 'alerts' | 'rc' | 'insurance' | 'pucc'
 // Same illustrations as the Home shortcuts; Alerts keeps a bell
 const tabs: Array<{ id: Tab; label: string; art?: string }> = [
   { id: 'alerts', label: 'Alerts' },
-  { id: 'rc', label: 'RC details', art: rtoArt },
+  { id: 'rc', label: 'RC details', art: rcArt },
   { id: 'insurance', label: 'Insurance', art: shieldArt },
-  { id: 'pucc', label: 'PUC', art: shieldArt },
+  { id: 'pucc', label: 'PUC', art: rtoArt },
 ]
 
 type Health = { label: string; chip: string }
