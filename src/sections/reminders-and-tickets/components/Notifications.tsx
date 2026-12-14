@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import type { LucideIcon } from 'lucide-react'
-import { BellOff, BellRing, CheckCheck, ChevronLeft, FileWarning, ShieldCheck, Ticket } from 'lucide-react'
+import { BellOff, BellRing, CheckCheck, ChevronLeft } from 'lucide-react'
 import type {
   AppNotification,
-  NotificationKind,
   NotificationsProps,
 } from '@/../product/sections/reminders-and-tickets/types'
 import { daysBetween, formatDate, formatTime, todayIso } from './format'
@@ -12,13 +10,6 @@ import { NotificationsSkeleton } from './Skeleton'
 // Typography: Poppins (heading and body) is applied by the app shell.
 
 type Filter = 'all' | 'unread'
-
-const kindMeta: Record<NotificationKind, { label: string; icon: LucideIcon; tile: string }> = {
-  ticket: { label: 'Tickets', icon: Ticket, tile: 'bg-sky-50 text-sky-700' },
-  challan: { label: 'Challans', icon: FileWarning, tile: 'bg-red-50 text-red-600' },
-  reminder: { label: 'Reminders', icon: BellRing, tile: 'bg-amber-50 text-amber-700' },
-  plan: { label: 'Plan', icon: ShieldCheck, tile: 'bg-emerald-50 text-emerald-700' },
-}
 
 const filters: Array<{ id: Filter; label: string }> = [
   { id: 'all', label: 'All' },
@@ -38,8 +29,6 @@ function NotificationRow({
   today: string
   onOpen: () => void
 }) {
-  const meta = kindMeta[n.kind]
-  const Icon = meta.icon
   const days = daysBetween(n.createdAt, today)
   const when = days === 0 ? formatTime(n.createdAt) : `${formatDate(n.createdAt, false)}, ${formatTime(n.createdAt)}`
 
@@ -47,13 +36,10 @@ function NotificationRow({
     <button
       type="button"
       onClick={onOpen}
-      className={`flex w-full items-start gap-3.5 px-4 py-4 text-left transition-colors hover:bg-slate-50 sm:px-5 ${
+      className={`flex w-full items-start gap-3 px-4 py-4 text-left transition-colors hover:bg-slate-50 sm:px-5 ${
         n.read ? '' : 'bg-emerald-50/40'
       }`}
     >
-      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${meta.tile}`}>
-        <Icon className="h-[18px] w-[18px]" />
-      </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-start justify-between gap-3">
           <span className={`text-sm text-slate-900 ${n.read ? 'font-medium' : 'font-semibold'}`}>{n.title}</span>

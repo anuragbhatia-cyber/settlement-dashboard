@@ -126,11 +126,11 @@ export function NotificationsSkeleton() {
         <div className="space-y-6 lg:col-span-2">
           <div>
             <Bone className="mb-2 h-3.5 w-16" />
-            <ListBones rows={2} icon />
+            <ListBones rows={2} />
           </div>
           <div>
             <Bone className="mb-2 h-3.5 w-20" />
-            <ListBones rows={3} icon />
+            <ListBones rows={3} />
           </div>
         </div>
         <div className={`${card} space-y-3 p-5 lg:mt-6`}>
