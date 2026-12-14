@@ -18,6 +18,18 @@
     "shortName": "ICICI Lombard",
     "logoUrl": "/brand/icici-lombard.png"
   },
+  "insuranceProviders": [
+    "ICICI Lombard",
+    "HDFC ERGO",
+    "Bajaj Allianz",
+    "Tata AIG",
+    "Reliance General",
+    "SBI General",
+    "New India Assurance",
+    "United India Insurance",
+    "Digit Insurance",
+    "Acko"
+  ],
   "user": {
     "id": "usr-48213",
     "mobile": "98765 43210",

@@ -9,6 +9,7 @@ import { BenefitStat } from './BenefitStat'
 import { QuickLinks } from './QuickLinks'
 import { PlanSwitcher } from './PlanSwitcher'
 import { AddVehicleDialog } from './AddVehicleDialog'
+import { AddPlanDialog } from './AddPlanDialog'
 import type { QuickLink } from './QuickLinks'
 import legalArt from '../assets/service-legal.png'
 import rtoArt from '../assets/service-rto.png'
@@ -30,6 +31,9 @@ function HomeContent({
   onDownloadPolicy,
   onViewPlanDetails,
   onAddVehicle,
+  hasPlan = true,
+  insuranceProviders = [],
+  onAddPlan,
   onCallNow,
   onOpenLegalHelp,
   onOpenChallans,
@@ -42,6 +46,8 @@ function HomeContent({
   const [activeId, setActiveId] = useState(initialSubscriptionId ?? subscriptions[0]?.id)
   const [switcherOpen, setSwitcherOpen] = useState(false)
   const [addVehicleOpen, setAddVehicleOpen] = useState(false)
+  // With no plan linked, the add-plan dialog greets the user on arrival
+  const [addPlanOpen, setAddPlanOpen] = useState(!hasPlan)
   const active = subscriptions.find((s) => s.id === activeId) ?? subscriptions[0]
   const { plan, policy, vehicle, entitlementUsage, summary } = active
 
@@ -102,10 +108,10 @@ function HomeContent({
 
   // Shortcuts to each service in the plan
   const quickLinks: QuickLink[] = [
-    ...(has('A') ? [{ id: 'legal', label: 'Get legal help', image: legalArt, onClick: onOpenLegalHelp }] : []),
-    ...(has('C') ? [{ id: 'rto', label: 'Check RTO', image: rtoArt, onClick: onOpenRtoHelp }] : []),
+    ...(has('A') ? [{ id: 'legal', label: 'Get Legal Support', image: legalArt, onClick: onOpenLegalHelp }] : []),
     ...(has('B') ? [{ id: 'challans', label: 'Check challans', image: challansArt, onClick: onOpenChallans }] : []),
-    ...(has('D') ? [{ id: 'reminders', label: 'PUC reminder', image: remindersArt, onClick: onOpenReminders }] : []),
+    ...(has('C') ? [{ id: 'rto', label: 'RTO Support', image: rtoArt, onClick: onOpenRtoHelp }] : []),
+    ...(has('D') ? [{ id: 'reminders', label: 'Compliance Reminder', image: remindersArt, onClick: onOpenReminders }] : []),
   ]
 
   return (
@@ -175,6 +181,8 @@ function HomeContent({
             vehicle={vehicle}
             today={today}
             planCount={subscriptions.length}
+            hasPlan={hasPlan}
+            onAddPlan={() => setAddPlanOpen(true)}
             onSwitchPlan={() => setSwitcherOpen(true)}
             onDownloadPolicy={onDownloadPolicy}
             onViewPlanDetails={onViewPlanDetails}
@@ -187,6 +195,14 @@ function HomeContent({
         <AddVehicleDialog
           onSubmit={(registrationNo) => onAddVehicle?.(active.id, registrationNo)}
           onClose={() => setAddVehicleOpen(false)}
+        />
+      )}
+
+      {addPlanOpen && (
+        <AddPlanDialog
+          insuranceProviders={insuranceProviders}
+          onSubmit={(details) => onAddPlan?.(details)}
+          onClose={() => setAddPlanOpen(false)}
         />
       )}
 

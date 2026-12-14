@@ -21,7 +21,10 @@ export default function HomePreview() {
   const navigate = useNavigate()
   const location = useLocation()
   // ?vehicle=none: the user signed in with a policy number and has no vehicle on file yet
-  const withoutVehicle = new URLSearchParams(location.search).get('vehicle') === 'none'
+  const params = new URLSearchParams(location.search)
+  const withoutVehicle = params.get('vehicle') === 'none'
+  // ?plan=none: no plan is linked to the mobile number yet, so the cover card asks for one
+  const withoutPlan = params.get('plan') === 'none'
   // Vehicle numbers added on this screen, by subscription; RC details reuse the sample vehicle
   const [addedVehicles, setAddedVehicles] = useState<Record<string, string>>({})
   const subscriptions = (data.subscriptions as HomeProps['subscriptions']).map((s) =>
@@ -47,6 +50,9 @@ export default function HomePreview() {
       today="2026-12-08"
       onDownloadPolicy={() => console.log('Download policy')}
       onViewPlanDetails={() => open('plan')}
+      hasPlan={!withoutPlan}
+      insuranceProviders={data.insuranceProviders}
+      onAddPlan={(details) => console.log('Add plan:', details)}
       onAddVehicle={(id, registrationNo) => setAddedVehicles((prev) => ({ ...prev, [id]: registrationNo }))}
       onCallNow={() => console.log('Call now tapped')}
       onOpenLegalHelp={() => open('legal')}

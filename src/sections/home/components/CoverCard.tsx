@@ -15,6 +15,9 @@ interface CoverCardProps {
   /** How many plans the user holds; with more than one the header offers "Switch" */
   planCount?: number
   onSwitchPlan?: () => void
+  /** False when no plan is linked yet: the header asks the user to add one instead of naming the plan */
+  hasPlan?: boolean
+  onAddPlan?: () => void
   onDownloadPolicy?: () => void
   onViewPlanDetails?: () => void
   onAddVehicle?: () => void
@@ -55,6 +58,8 @@ export function CoverCard({
   today,
   planCount = 1,
   onSwitchPlan,
+  hasPlan = true,
+  onAddPlan,
   onDownloadPolicy,
   onViewPlanDetails,
   onAddVehicle,
@@ -78,30 +83,49 @@ export function CoverCard({
         {/* Road photo under a plan-coloured overlay */}
         <img src={coverHero} alt="" className="absolute inset-0 h-full w-full object-cover object-[75%_80%]" />
         <div className={`absolute inset-0 bg-gradient-to-r ${tone.overlay}`} aria-hidden />
-        <div className="relative flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className={`text-[11px] font-medium tracking-[0.14em] uppercase ${tone.label}`}>
-              Your cover{planCount > 1 && ` · ${planCount} plans`}
-            </p>
-            <h2 className="mt-0.5 truncate text-lg leading-tight font-semibold">{planName}</h2>
-            <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${policy.status === 'active' ? tone.dot : 'bg-white/50'}`}
-              />
-              {policy.status === 'active' ? 'Active' : 'Expired'} · Valid till {formatDate(policy.endDate)}
-            </span>
-          </div>
-          {planCount > 1 && (
+        {!hasPlan ? (
+          // No plan linked yet: no plan name, status or Switch, just a prompt to add one
+          <div className="relative flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className={`text-[11px] font-medium tracking-[0.14em] uppercase ${tone.label}`}>Your cover</p>
+              <h2 className="mt-0.5 truncate text-lg leading-tight font-semibold">Add your plan</h2>
+              <p className="mt-1 text-xs font-medium text-white/90">Link a plan to see your cover</p>
+            </div>
             <button
               type="button"
-              onClick={onSwitchPlan}
+              onClick={onAddPlan}
               className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold shadow-sm transition-colors ${tone.button}`}
             >
-              <ArrowLeftRight className="h-4 w-4" />
-              Switch
+              <Plus className="h-4 w-4" />
+              Add plan
             </button>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="relative flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className={`text-[11px] font-medium tracking-[0.14em] uppercase ${tone.label}`}>
+                Your cover{planCount > 1 && ` · ${planCount} plans`}
+              </p>
+              <h2 className="mt-0.5 truncate text-lg leading-tight font-semibold">{planName}</h2>
+              <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-white/90">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${policy.status === 'active' ? tone.dot : 'bg-white/50'}`}
+                />
+                {policy.status === 'active' ? 'Active' : 'Expired'} · Valid till {formatDate(policy.endDate)}
+              </span>
+            </div>
+            {planCount > 1 && (
+              <button
+                type="button"
+                onClick={onSwitchPlan}
+                className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold shadow-sm transition-colors ${tone.button}`}
+              >
+                <ArrowLeftRight className="h-4 w-4" />
+                Switch
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Vehicle: compact plate, model and the expand toggle */}

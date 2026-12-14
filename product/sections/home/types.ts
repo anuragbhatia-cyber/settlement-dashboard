@@ -115,6 +115,12 @@ export interface HomeProps {
   onViewPlanDetails?: () => void
   /** Called when the user adds a vehicle number from the cover card (shown in place of the plate when the plan has no vehicle), with the plan it belongs to */
   onAddVehicle?: (subscriptionId: string, registrationNo: string) => void
+  /** False when no plan is linked to the user's mobile number yet: the cover card header asks them to add their plan instead of showing plan name, status and Switch, and an "Add my plan" dialog opens on arrival; defaults to true */
+  hasPlan?: boolean
+  /** Insurance companies offered in the "Add my plan" dialog */
+  insuranceProviders?: string[]
+  /** Called when the user finishes the "Add my plan" dialog, with the vehicle number and chosen insurer */
+  onAddPlan?: (details: { registrationNo: string; insurerName: string }) => void
   /** Called when the user taps Call now; the button also opens the dialler via a tel: link */
   onCallNow?: () => void
   /** Called from Request a call back, the on-site visits stat or the Legal assistance card (bucket A) */

@@ -15,14 +15,14 @@ export function QuickLinks({ links }: { links: QuickLink[] }) {
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {links.map((link) => (
-          <li key={link.id} className="min-w-0">
+          <li key={link.id} className="@container min-w-0">
             <button
               type="button"
               onClick={link.onClick}
-              className="group flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:-translate-y-0.5 hover:border-slate-300"
+              className="group flex w-full flex-col items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 @[10rem]:flex-row @[10rem]:items-center @[13rem]:gap-3 text-left transition hover:-translate-y-0.5 hover:border-slate-300"
             >
-              <img src={link.image} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-              <span className="min-w-0 text-base leading-snug font-medium text-slate-900">{link.label}</span>
+              <img src={link.image} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover @[13rem]:h-14 @[13rem]:w-14" />
+              <span lang="en" className="min-w-0 text-sm leading-snug font-medium hyphens-auto text-slate-900 @[13rem]:text-base">{link.label}</span>
             </button>
           </li>
         ))}
