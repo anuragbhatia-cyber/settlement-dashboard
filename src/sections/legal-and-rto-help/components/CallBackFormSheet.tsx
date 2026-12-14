@@ -144,7 +144,7 @@ export function CallBackFormSheet({
       </div>
 
       <div className="sm:col-span-2">
-        <Field label="Case detail" htmlFor="cb-detail">
+        <Field label="Case details" htmlFor="cb-detail">
           <textarea
             id="cb-detail"
             rows={4}
