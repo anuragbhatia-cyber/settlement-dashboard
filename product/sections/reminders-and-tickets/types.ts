@@ -22,7 +22,7 @@ export interface VehicleProfile {
     rto: string
     vehicleClass: string
     fuel: string
-    /** Masked, e.g. MA3•••••••••45678 */
+    /** Masked, e.g. MA3•••••••••••••• */
     chassisNo: string
     engineNo: string
   }
