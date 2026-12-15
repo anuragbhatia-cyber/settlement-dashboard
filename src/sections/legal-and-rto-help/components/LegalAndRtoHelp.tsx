@@ -49,7 +49,6 @@ function LegalHowItWorks() {
 
 function LegalAndRtoHelpContent({
   plan,
-  user,
   vehicle,
   onsiteUsage,
   caseTypes,
@@ -163,7 +162,6 @@ function LegalAndRtoHelpContent({
             rtoServices={rtoServices}
             states={incidentStates}
             registrationNo={vehicle.registrationNo}
-            mobile={user.mobile}
             confirmation={rtoConfirmation}
             onRequestRtoGuidance={onRequestRtoGuidance}
             onViewTickets={onViewTickets}

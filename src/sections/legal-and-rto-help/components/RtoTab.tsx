@@ -14,7 +14,6 @@ interface RtoTabProps {
   rtoServices: RtoService[]
   states: IncidentState[]
   registrationNo: string
-  mobile: string
   confirmation?: Ticket | null
   onRequestRtoGuidance?: (request: RtoGuidanceRequest) => void
   onViewTickets?: () => void
@@ -34,7 +33,6 @@ export function RtoTab({
   rtoServices,
   states,
   registrationNo,
-  mobile,
   confirmation,
   onRequestRtoGuidance,
   onViewTickets,
@@ -154,7 +152,6 @@ export function RtoTab({
           states={states}
           rtoServiceId={selected}
           registrationNo={registrationNo}
-          mobile={mobile}
           onCancel={() => setFormOpen(false)}
           onSubmit={(request) => {
             setFormOpen(false)

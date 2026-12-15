@@ -66,8 +66,6 @@ export interface RtoGuidanceRequest {
   rtoServiceId: string
   state: string
   city: string
-  applicantName: string
-  applicantPhone: string
   note?: string
 }
 

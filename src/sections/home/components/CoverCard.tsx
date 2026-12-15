@@ -97,7 +97,7 @@ export function CoverCard({
               className={`inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold shadow-sm transition-colors ${tone.button}`}
             >
               <Plus className="h-4 w-4" />
-              Add plan
+              Claim plan
             </button>
           </div>
         ) : (

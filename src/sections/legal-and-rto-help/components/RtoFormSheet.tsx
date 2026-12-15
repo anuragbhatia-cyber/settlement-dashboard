@@ -9,7 +9,6 @@ interface RtoFormSheetProps {
   /** Prefills */
   rtoServiceId: string
   registrationNo: string
-  mobile: string
   onSubmit?: (request: RtoGuidanceRequest) => void
   onCancel?: () => void
 }
@@ -20,7 +19,6 @@ export function RtoFormSheet({
   states,
   rtoServiceId,
   registrationNo,
-  mobile,
   onSubmit,
   onCancel,
 }: RtoFormSheetProps) {
@@ -29,8 +27,6 @@ export function RtoFormSheet({
     rtoServiceId,
     state: '',
     city: '',
-    applicantName: '',
-    applicantPhone: mobile.replace(/\D/g, ''),
     note: '',
   })
   const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({})
@@ -49,8 +45,6 @@ export function RtoFormSheet({
     if (!form.rtoServiceId) next.rtoServiceId = 'Choose a service.'
     if (!form.state) next.state = 'Choose a state.'
     if (!form.city) next.city = 'Choose a city.'
-    if (!form.applicantName.trim()) next.applicantName = 'Enter your name.'
-    if (!/^\d{10}$/.test(form.applicantPhone)) next.applicantPhone = 'Enter a 10-digit mobile number.'
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -59,8 +53,6 @@ export function RtoFormSheet({
       rtoServiceId: form.rtoServiceId,
       state: form.state,
       city: form.city,
-      applicantName: form.applicantName.trim(),
-      applicantPhone: form.applicantPhone,
       note: form.note.trim() || undefined,
     })
   }
@@ -119,31 +111,6 @@ export function RtoFormSheet({
           options={cities.map((c) => ({ value: c, label: c }))}
           disabled={!form.state}
           invalid={!!errors.city}
-        />
-      </Field>
-
-      <Field label="Your name" htmlFor="rto-name" error={errors.applicantName}>
-        <input
-          id="rto-name"
-          autoComplete="name"
-          value={form.applicantName}
-          onChange={(e) => set('applicantName')(e.target.value)}
-          placeholder="Enter your name"
-          aria-invalid={!!errors.applicantName}
-          className={inputClass}
-        />
-      </Field>
-      <Field label="Phone number" htmlFor="rto-phone" error={errors.applicantPhone}>
-        <input
-          id="rto-phone"
-          inputMode="numeric"
-          autoComplete="tel-national"
-          maxLength={10}
-          value={form.applicantPhone}
-          onChange={(e) => set('applicantPhone')(e.target.value.replace(/\D/g, ''))}
-          placeholder="Enter phone number"
-          aria-invalid={!!errors.applicantPhone}
-          className={`${inputClass} tabular-nums`}
         />
       </Field>
 
