@@ -69,7 +69,7 @@ export function RtoTab({
                       type="button"
                       aria-pressed={isOn}
                       onClick={() => setSelected(s.id)}
-                      className={`relative flex min-h-11 items-center gap-3 rounded-xl border p-3 pr-10 text-left transition ${
+                      className={`relative flex min-h-11 flex-col items-start gap-2 rounded-xl border p-3 text-left transition sm:flex-row sm:items-center sm:gap-3 sm:pr-10 ${
                         isOn
                           ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600 dark:border-emerald-500 dark:bg-emerald-500/10 dark:ring-emerald-500'
                           : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/60'
@@ -88,10 +88,10 @@ export function RtoTab({
                           {s.description}
                         </span>
                       </span>
-                      {/* Always shown so the text never shifts: empty ring until picked, then a green tick */}
+                      {/* Always shown so the text never shifts: empty ring until picked, then a green tick; top-right on phones, where the icon sits above the label */}
                       <span
                         aria-hidden
-                        className={`absolute top-1/2 right-3 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border-2 ${
+                        className={`absolute top-3 right-3 flex h-5 w-5 items-center sm:top-1/2 sm:-translate-y-1/2 justify-center rounded-full border-2 ${
                           isOn ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white'
                         }`}
                       >
