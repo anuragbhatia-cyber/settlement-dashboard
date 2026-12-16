@@ -64,40 +64,41 @@ export function RtoTab({
                   const Icon = rtoServiceIcon(s.id)
                   const isOn = selected === s.id
                   return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      aria-pressed={isOn}
-                      onClick={() => setSelected(s.id)}
-                      className={`relative flex min-h-11 flex-col items-start gap-2 rounded-xl border p-3 text-left transition sm:flex-row sm:items-center sm:gap-3 sm:pr-10 ${
-                        isOn
-                          ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600 dark:border-emerald-500 dark:bg-emerald-500/10 dark:ring-emerald-500'
-                          : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/60'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${rtoServiceTone(s.id)}`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm leading-snug font-semibold text-slate-900 dark:text-white">
-                          {s.name}
-                        </span>
-                        <span className="mt-0.5 hidden text-xs leading-snug text-slate-500 sm:block dark:text-slate-400">
-                          {s.description}
-                        </span>
-                      </span>
-                      {/* Always shown so the text never shifts: empty ring until picked, then a green tick; top-right on phones, where the icon sits above the label */}
-                      <span
-                        aria-hidden
-                        className={`absolute top-3 right-3 flex h-5 w-5 items-center sm:top-1/2 sm:-translate-y-1/2 justify-center rounded-full border-2 ${
-                          isOn ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white'
+                    <div key={s.id} className="@container min-w-0">
+                      <button
+                        type="button"
+                        aria-pressed={isOn}
+                        onClick={() => setSelected(s.id)}
+                        className={`relative flex h-full min-h-11 w-full flex-col items-start gap-2 rounded-xl border p-3 text-left transition @[15rem]:flex-row @[15rem]:items-center @[15rem]:gap-3 @[15rem]:pr-10 ${
+                          isOn
+                            ? 'border-emerald-600 bg-emerald-50 ring-1 ring-emerald-600 dark:border-emerald-500 dark:bg-emerald-500/10 dark:ring-emerald-500'
+                            : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800/60'
                         }`}
                       >
-                        {isOn && <Check className="h-3 w-3" strokeWidth={3} />}
-                      </span>
-                    </button>
+                        <span
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${rtoServiceTone(s.id)}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm leading-snug font-semibold text-slate-900 dark:text-white">
+                            {s.name}
+                          </span>
+                          <span className="mt-0.5 hidden text-xs leading-snug text-slate-500 sm:block dark:text-slate-400">
+                            {s.description}
+                          </span>
+                        </span>
+                        {/* Always shown so the text never shifts: empty ring until picked, then a green tick; top-right on narrow cards, where the icon sits above the label */}
+                        <span
+                          aria-hidden
+                          className={`absolute top-3 right-3 flex h-5 w-5 items-center justify-center @[15rem]:top-1/2 @[15rem]:-translate-y-1/2 rounded-full border-2 ${
+                            isOn ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300 bg-white'
+                          }`}
+                        >
+                          {isOn && <Check className="h-3 w-3" strokeWidth={3} />}
+                        </span>
+                      </button>
+                    </div>
                   )
                 })}
               </div>

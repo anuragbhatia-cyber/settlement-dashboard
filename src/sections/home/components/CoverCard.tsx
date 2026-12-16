@@ -144,13 +144,11 @@ export function CoverCard({
             <p className="text-xs text-slate-500">Unlocks PUC and insurance reminders</p>
           </div>
         ) : (
-          <>
+          // Model sits under the plate at every width, with the toggle to the right
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 lg:w-full lg:gap-2">
             <NumberPlate registrationNo={vehicle.registrationNo} />
-            {/* Beside the plate on phones and tablets; below it on desktop, where the card is narrow */}
-            <div className="min-w-0 flex-1 lg:w-full">
-              <p className="truncate text-sm font-semibold text-slate-800">{vehicle.makeModel}</p>
-            </div>
-          </>
+            <p className="w-full truncate text-sm font-semibold text-slate-800">{vehicle.makeModel}</p>
+          </div>
         )}
         <button
           type="button"

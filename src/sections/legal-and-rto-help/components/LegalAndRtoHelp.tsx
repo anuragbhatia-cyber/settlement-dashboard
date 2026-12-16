@@ -125,13 +125,13 @@ function LegalAndRtoHelpContent({
                 type="button"
                 aria-selected={isOn}
                 onClick={() => setTab(id)}
-                className={`-mb-px flex min-h-11 items-center gap-2 border-b-2 px-4 text-sm font-semibold transition-colors ${
+                className={`-mb-px flex min-h-11 items-center gap-2 border-b-2 px-4 text-left text-sm font-semibold transition-colors ${
                   isOn
                     ? 'border-emerald-700 text-emerald-800 dark:border-emerald-400 dark:text-emerald-300'
                     : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" />
                 {label}
               </button>
             )
