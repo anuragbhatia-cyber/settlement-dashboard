@@ -88,7 +88,6 @@ export function CoverCard({
           <div className="relative flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className={`text-[11px] font-medium tracking-[0.14em] uppercase ${tone.label}`}>Your cover</p>
-              <h2 className="mt-0.5 truncate text-lg leading-tight font-semibold">Add your plan</h2>
               <p className="mt-1 text-xs font-medium text-white/90">Link a plan to see your cover</p>
             </div>
             <button
@@ -132,7 +131,8 @@ export function CoverCard({
       <div className="flex items-center gap-3 px-4 py-3 sm:px-5 lg:flex-col lg:items-start lg:gap-2">
         {!vehicle ? (
           // Signed in with a policy number only: ask for the vehicle where the plate would be
-          <>
+          // The hint sits under the button at every width, with the toggle to the right
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 lg:w-full lg:gap-2">
             <button
               type="button"
               onClick={onAddVehicle}
@@ -141,10 +141,8 @@ export function CoverCard({
               <Plus className="h-4 w-4 shrink-0 lg:h-5 lg:w-5" />
               Add vehicle number
             </button>
-            <div className="min-w-0 flex-1 lg:w-full">
-              <p className="text-xs text-slate-500">Unlocks PUC and insurance reminders</p>
-            </div>
-          </>
+            <p className="text-xs text-slate-500">Unlocks PUC and insurance reminders</p>
+          </div>
         ) : (
           <>
             <NumberPlate registrationNo={vehicle.registrationNo} />
