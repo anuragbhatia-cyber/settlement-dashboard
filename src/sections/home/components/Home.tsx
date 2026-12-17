@@ -26,6 +26,7 @@ function HomeContent({
   subscriptions,
   initialSubscriptionId,
   user,
+  insurer,
   today = todayIso(),
   onSwitchSubscription,
   onDownloadPolicy,
@@ -199,6 +200,7 @@ function HomeContent({
             plan={plan}
             policy={policy}
             user={user}
+            insurer={insurer}
             vehicle={vehicle}
             today={today}
             planCount={subscriptions.length}

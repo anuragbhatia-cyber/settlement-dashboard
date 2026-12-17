@@ -46,6 +46,7 @@ export default function HomePreview() {
       isLoading={isLoading}
       subscriptions={subscriptions}
       user={data.user as HomeProps['user']}
+      insurer={data.insurer}
       onSwitchSubscription={(id) => console.log('Switch plan:', id)}
       today="2026-12-08"
       onDownloadPolicy={() => console.log('Download policy')}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeftRight, ChevronDown, Download, FileText, Plus } from 'lucide-react'
-import type { Plan, Policy, User, Vehicle } from '@/../product/sections/home/types'
+import type { Insurer, Plan, Policy, User, Vehicle } from '@/../product/sections/home/types'
 import { daysBetween, formatDate } from './format'
 import { NumberPlate } from './NumberPlate'
 import coverHero from '../assets/cover-hero.webp'
@@ -9,6 +9,8 @@ interface CoverCardProps {
   plan: Plan
   policy: Policy
   user: User
+  /** Partner insurer; its logo shows under the header once the policy is matched */
+  insurer?: Insurer
   /** Null until the user adds their vehicle number; the plate is replaced by an add prompt */
   vehicle: Vehicle | null
   today: string
@@ -54,6 +56,7 @@ export function CoverCard({
   plan,
   policy,
   user,
+  insurer,
   vehicle,
   today,
   planCount = 1,
@@ -126,6 +129,14 @@ export function CoverCard({
           </div>
         )}
       </div>
+
+      {/* Insurance partner: co-branding, only once the policy is matched to the insurer feed */}
+      {hasPlan && !isProvisional && insurer?.logoUrl && (
+        <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-2.5 sm:px-5 dark:border-slate-800">
+          <span className="text-xs text-slate-500 dark:text-slate-400">Insurance partner</span>
+          <img src={insurer.logoUrl} alt={insurer.name} className="h-5 w-auto shrink-0 sm:h-6" />
+        </div>
+      )}
 
       {/* Vehicle: compact plate, model and the expand toggle */}
       <div className="flex items-center gap-3 px-4 py-3 sm:px-5 lg:flex-col lg:items-start lg:gap-2">

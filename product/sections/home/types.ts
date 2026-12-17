@@ -105,6 +105,8 @@ export interface HomeProps {
   initialSubscriptionId?: string
   /** The signed-in policyholder; provisional users see a verification banner */
   user: User
+  /** The partner insurer; its logo co-brands the cover card once the policy is matched */
+  insurer?: Insurer
   /** Date used to work out expiry warnings (ISO, e.g. 2026-12-08); defaults to the current date */
   today?: string
   /** Called after the user switches plan, with the subscription now shown */
